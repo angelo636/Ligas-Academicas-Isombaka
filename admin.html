@@ -374,7 +374,7 @@
                 </div>
             </div>
 
-            <!-- MÓDULO 5: PARTE PRINCIPAL, TODAS AS ABAS, LIGAS, LOGO, CORES E DIZERES -->
+            <!-- MÓDULO 5: PARTE PRINCIPAL, TODAS AS ABAS, LIGAS, LOGO, CORES, TÍTULOS E DIZERES -->
             <div id="panel-aparencia" class="admin-panel hidden space-y-6">
                 <form onsubmit="salvarConfigSite(event)" class="space-y-6">
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -481,20 +481,92 @@
                         </div>
                     </div>
 
-                    <!-- TODAS AS ABAS: SOBRE, EVENTOS, AGENDA, NOTÍCIAS, INSCREVER-SE, MEMBROS, BIBLIOTECA & RODAPÉ -->
+                    <!-- INDICADORES DA PÁGINA INICIAL & BASE METODOLÓGICA (TRIPÉ ACADÉMICO) -->
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
+                        <div>
+                            <span class="text-[10px] font-black uppercase text-academic-blue">Início • Indicadores & Tripé Académico</span>
+                            <h3 class="text-lg font-black text-navy-900">Editar Indicadores, Base Metodológica e os 3 Pilares</h3>
+                        </div>
+
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5">
+                                <label class="block text-[10px] font-black uppercase text-slate-500">Indicador 1</label>
+                                <input type="text" id="cfg-ind1-val" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-black">
+                                <input type="text" id="cfg-ind1-lbl" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px]">
+                            </div>
+                            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5">
+                                <label class="block text-[10px] font-black uppercase text-slate-500">Indicador 2</label>
+                                <input type="text" id="cfg-ind2-val" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-black">
+                                <input type="text" id="cfg-ind2-lbl" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px]">
+                            </div>
+                            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5">
+                                <label class="block text-[10px] font-black uppercase text-slate-500">Indicador 3</label>
+                                <input type="text" id="cfg-ind3-val" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-black">
+                                <input type="text" id="cfg-ind3-lbl" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px]">
+                            </div>
+                            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5">
+                                <label class="block text-[10px] font-black uppercase text-slate-500">Indicador 4</label>
+                                <input type="text" id="cfg-ind4-val" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-black">
+                                <input type="text" id="cfg-ind4-lbl" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px]">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 border-t border-slate-100">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Selo Metodológico</label>
+                                <input type="text" id="cfg-base-met-selo" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Título do Tripé</label>
+                                <input type="text" id="cfg-base-met-titulo" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Descrição do Tripé</label>
+                                <input type="text" id="cfg-base-met-desc" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
+                                <label class="block text-[10px] font-black uppercase text-academic-blue">Pilar 1</label>
+                                <input type="text" id="cfg-pilar1-titulo" class="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-bold">
+                                <textarea id="cfg-pilar1-desc" rows="3" class="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs"></textarea>
+                            </div>
+                            <div class="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
+                                <label class="block text-[10px] font-black uppercase text-amber-600">Pilar 2</label>
+                                <input type="text" id="cfg-pilar2-titulo" class="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-bold">
+                                <textarea id="cfg-pilar2-desc" rows="3" class="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs"></textarea>
+                            </div>
+                            <div class="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
+                                <label class="block text-[10px] font-black uppercase text-emerald-600">Pilar 3</label>
+                                <input type="text" id="cfg-pilar3-titulo" class="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-bold">
+                                <textarea id="cfg-pilar3-desc" rows="3" class="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TODAS AS ABAS: SOBRE (TÍTULOS, VALORES & OBJETIVOS), EVENTOS, AGENDA, NOTÍCIAS, INSCREVER-SE, MEMBROS, BIBLIOTECA & RODAPÉ -->
                     <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
                         <div>
                             <span class="text-[10px] font-black uppercase text-amber-600">Todas as Abas do Site</span>
-                            <h3 class="text-lg font-black text-navy-900">Editar Aba Sobre, Abas Operacionais e Rodapé</h3>
+                            <h3 class="text-lg font-black text-navy-900">Editar Títulos, Aba Sobre (Fundação, Valores, Objetivos), Abas e Rodapé</h3>
                         </div>
 
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Aba Sobre — Quem Somos</label>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Título — Quem Somos</label>
+                                <input type="text" id="cfg-sobre-titulo" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Título — Fundação</label>
+                                <input type="text" id="cfg-fundacao-titulo" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Aba Sobre — Quem Somos (Texto)</label>
                                 <textarea id="cfg-sobre-intro" rows="2" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs"></textarea>
                             </div>
                             <div>
-                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Aba Sobre — Fundação / Origem</label>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Aba Sobre — Fundação / Origem (Texto)</label>
                                 <textarea id="cfg-fundacao" rows="2" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs"></textarea>
                             </div>
                             <div>
@@ -504,6 +576,21 @@
                             <div>
                                 <label class="block text-[11px] font-bold text-slate-700 mb-1">Aba Sobre — Visão</label>
                                 <textarea id="cfg-visao" rows="2" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
+                            <div class="space-y-2">
+                                <label class="block text-[11px] font-bold text-slate-700">Título — Valores Fundamentais</label>
+                                <input type="text" id="cfg-valores-titulo" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold">
+                                <label class="block text-[11px] font-bold text-slate-700">Itens dos Valores (1 por linha, use ":" para negrito)</label>
+                                <textarea id="cfg-valores-lista" rows="6" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs"></textarea>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="block text-[11px] font-bold text-slate-700">Título — Objetivos Estratégicos</label>
+                                <input type="text" id="cfg-objetivos-titulo" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold">
+                                <label class="block text-[11px] font-bold text-slate-700">Itens dos Objetivos Estratégicos (1 por linha)</label>
+                                <textarea id="cfg-objetivos-lista" rows="6" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs"></textarea>
                             </div>
                         </div>
 
@@ -632,10 +719,45 @@
             subtituloHero: 'Isombaka — Excelência Científica, Clínica & Humana',
             tituloHero: 'Ligas Académicas de Saúde da Isombaka',
             textoHero: 'Núcleos estudantis de alta performance académica, sob orientação docente especializada, concebidos para transformar o conhecimento teórico em prática clínica de excelência, investigação científica rigorosa e impacto social direto nas comunidades de Benguela.',
+            ind1Valor: '08',
+            ind1Label: 'Ligas Especializadas',
+            ind2Valor: '3 Pilares',
+            ind2Label: 'Ensino, Pesquisa e Extensão',
+            ind3Valor: '100%',
+            ind3Label: 'Acompanhamento Docente',
+            ind4Valor: 'Benguela',
+            ind4Label: 'Impacto Comunitário',
+            baseMetSelo: 'Base Metodológica',
+            baseMetTitulo: 'O Tripé Académico da Isombaka',
+            baseMetDesc: 'Cada liga estrutura o seu plano anual de atividades em torno de três eixos indissociáveis da formação superior em saúde.',
+            pilar1Titulo: '1. Ensino Aprofundado',
+            pilar1Desc: 'Sessões clínicas quinzenais, discussão de casos reais, oficinas práticas de simulação realística e revisão de protocolos internacionais atualizados para complementar a grade curricular.',
+            pilar2Titulo: '2. Investigação Científica',
+            pilar2Desc: 'Desenvolvimento de projetos de iniciação científica, levantamento epidemiológico regional, redação de artigos e apresentação de trabalhos em jornadas e congressos nacionais.',
+            pilar3Titulo: '3. Extensão Comunitária',
+            pilar3Desc: 'Campanhas de rastreio preventivo, educação sanitária em escolas e bairros de Benguela, levando cuidados humanizados e promoção da saúde diretamente à população.',
+            sobreTitulo: 'Quem Somos & Propósito Académico',
+            fundacaoTitulo: 'Fundação das Ligas Académicas da Isombaka',
             sobreIntro: 'As Ligas Académicas de Saúde da Isombaka constituem organizações estudantis autónomas, sem fins lucrativos e de carácter estritamente científico, pedagógico e assistencial, instituídas no seio da Isombaka (Benguela, Angola).',
             fundacao: 'O movimento de fundação das Ligas Académicas de Saúde na Isombaka nasceu da visão conjunta de estudantes pioneiros e do corpo docente de Ciências da Saúde em Benguela, com o objetivo de institucionalizar núcleos permanentes de aprofundamento clínico e investigação científica.',
             missao: 'Promover a formação integral, crítica e humanizada dos estudantes de ciências da saúde da Isombaka através da integração contínua entre ensino aprofundado, investigação científica aplicada, extensão comunitária e voluntariado.',
             visao: 'Consolidar-se como a principal referência em formação complementar estudantil na área da saúde em Angola, destacando-se pela qualidade rigorosa das suas ligas académicas e pela relevância da sua produção científica.',
+            valoresTitulo: 'Valores Fundamentais',
+            valoresLista: [
+                'Ética e Deontologia: Respeito absoluto pela dignidade humana, sigilo clínico e responsabilidade profissional.',
+                'Rigor Científico: Prática baseada em evidências científicas atualizadas e pensamento crítico.',
+                'Compromisso Social: Solidariedade ativa e serviço dedicado à saúde pública comunitária.',
+                'Liderança Colaborativa: Trabalho em equipa multidisciplinar e protagonismo estudantil responsável.',
+                'Transparência e Mérito: Processos seletivos justos, gestão participativa e prestação de contas.'
+            ].join('\n'),
+            objetivosTitulo: 'Objetivos Estratégicos',
+            objetivosLista: [
+                'Complementar e aprofundar os conteúdos teóricos e práticos das unidades curriculares.',
+                'Fomentar a iniciação científica, publicação de artigos e participação em congressos.',
+                'Organizar simpósios, workshops práticos, cursos de capacitação e semanas científicas.',
+                'Executar campanhas de prevenção, rastreio e educação para a saúde nas comunidades.',
+                'Promover o intercâmbio entre estudantes, docentes, profissionais hospitalares e instituições.'
+            ].join('\n'),
             abaEventos: 'Eventos Científicos & Campanhas Comunitárias',
             abaAgenda: 'Agenda Académica das Ligas',
             abaNoticias: 'Notícias & Publicações Científicas',
@@ -779,10 +901,38 @@
             document.getElementById('cfg-subtitulo-hero').value = configSite.subtituloHero || '';
             document.getElementById('cfg-titulo-hero').value = configSite.tituloHero || '';
             document.getElementById('cfg-texto-hero').value = configSite.textoHero || '';
+
+            document.getElementById('cfg-ind1-val').value = configSite.ind1Valor || '';
+            document.getElementById('cfg-ind1-lbl').value = configSite.ind1Label || '';
+            document.getElementById('cfg-ind2-val').value = configSite.ind2Valor || '';
+            document.getElementById('cfg-ind2-lbl').value = configSite.ind2Label || '';
+            document.getElementById('cfg-ind3-val').value = configSite.ind3Valor || '';
+            document.getElementById('cfg-ind3-lbl').value = configSite.ind3Label || '';
+            document.getElementById('cfg-ind4-val').value = configSite.ind4Valor || '';
+            document.getElementById('cfg-ind4-lbl').value = configSite.ind4Label || '';
+
+            document.getElementById('cfg-base-met-selo').value = configSite.baseMetSelo || '';
+            document.getElementById('cfg-base-met-titulo').value = configSite.baseMetTitulo || '';
+            document.getElementById('cfg-base-met-desc').value = configSite.baseMetDesc || '';
+
+            document.getElementById('cfg-pilar1-titulo').value = configSite.pilar1Titulo || '';
+            document.getElementById('cfg-pilar1-desc').value = configSite.pilar1Desc || '';
+            document.getElementById('cfg-pilar2-titulo').value = configSite.pilar2Titulo || '';
+            document.getElementById('cfg-pilar2-desc').value = configSite.pilar2Desc || '';
+            document.getElementById('cfg-pilar3-titulo').value = configSite.pilar3Titulo || '';
+            document.getElementById('cfg-pilar3-desc').value = configSite.pilar3Desc || '';
+
+            document.getElementById('cfg-sobre-titulo').value = configSite.sobreTitulo || '';
+            document.getElementById('cfg-fundacao-titulo').value = configSite.fundacaoTitulo || '';
             document.getElementById('cfg-sobre-intro').value = configSite.sobreIntro || '';
             document.getElementById('cfg-fundacao').value = configSite.fundacao || '';
             document.getElementById('cfg-missao').value = configSite.missao || '';
             document.getElementById('cfg-visao').value = configSite.visao || '';
+            document.getElementById('cfg-valores-titulo').value = configSite.valoresTitulo || '';
+            document.getElementById('cfg-valores-lista').value = configSite.valoresLista || '';
+            document.getElementById('cfg-objetivos-titulo').value = configSite.objetivosTitulo || '';
+            document.getElementById('cfg-objetivos-lista').value = configSite.objetivosLista || '';
+
             document.getElementById('cfg-aba-eventos').value = configSite.abaEventos || '';
             document.getElementById('cfg-aba-agenda').value = configSite.abaAgenda || '';
             document.getElementById('cfg-aba-noticias').value = configSite.abaNoticias || '';
@@ -902,10 +1052,33 @@
                 subtituloHero: document.getElementById('cfg-subtitulo-hero').value.trim() || configSitePadrao.subtituloHero,
                 tituloHero: document.getElementById('cfg-titulo-hero').value.trim() || configSitePadrao.tituloHero,
                 textoHero: document.getElementById('cfg-texto-hero').value.trim() || configSitePadrao.textoHero,
+                ind1Valor: document.getElementById('cfg-ind1-val').value.trim() || configSitePadrao.ind1Valor,
+                ind1Label: document.getElementById('cfg-ind1-lbl').value.trim() || configSitePadrao.ind1Label,
+                ind2Valor: document.getElementById('cfg-ind2-val').value.trim() || configSitePadrao.ind2Valor,
+                ind2Label: document.getElementById('cfg-ind2-lbl').value.trim() || configSitePadrao.ind2Label,
+                ind3Valor: document.getElementById('cfg-ind3-val').value.trim() || configSitePadrao.ind3Valor,
+                ind3Label: document.getElementById('cfg-ind3-lbl').value.trim() || configSitePadrao.ind3Label,
+                ind4Valor: document.getElementById('cfg-ind4-val').value.trim() || configSitePadrao.ind4Valor,
+                ind4Label: document.getElementById('cfg-ind4-lbl').value.trim() || configSitePadrao.ind4Label,
+                baseMetSelo: document.getElementById('cfg-base-met-selo').value.trim() || configSitePadrao.baseMetSelo,
+                baseMetTitulo: document.getElementById('cfg-base-met-titulo').value.trim() || configSitePadrao.baseMetTitulo,
+                baseMetDesc: document.getElementById('cfg-base-met-desc').value.trim() || configSitePadrao.baseMetDesc,
+                pilar1Titulo: document.getElementById('cfg-pilar1-titulo').value.trim() || configSitePadrao.pilar1Titulo,
+                pilar1Desc: document.getElementById('cfg-pilar1-desc').value.trim() || configSitePadrao.pilar1Desc,
+                pilar2Titulo: document.getElementById('cfg-pilar2-titulo').value.trim() || configSitePadrao.pilar2Titulo,
+                pilar2Desc: document.getElementById('cfg-pilar2-desc').value.trim() || configSitePadrao.pilar2Desc,
+                pilar3Titulo: document.getElementById('cfg-pilar3-titulo').value.trim() || configSitePadrao.pilar3Titulo,
+                pilar3Desc: document.getElementById('cfg-pilar3-desc').value.trim() || configSitePadrao.pilar3Desc,
+                sobreTitulo: document.getElementById('cfg-sobre-titulo').value.trim() || configSitePadrao.sobreTitulo,
+                fundacaoTitulo: document.getElementById('cfg-fundacao-titulo').value.trim() || configSitePadrao.fundacaoTitulo,
                 sobreIntro: document.getElementById('cfg-sobre-intro').value.trim() || configSitePadrao.sobreIntro,
                 fundacao: document.getElementById('cfg-fundacao').value.trim() || configSitePadrao.fundacao,
                 missao: document.getElementById('cfg-missao').value.trim() || configSitePadrao.missao,
                 visao: document.getElementById('cfg-visao').value.trim() || configSitePadrao.visao,
+                valoresTitulo: document.getElementById('cfg-valores-titulo').value.trim() || configSitePadrao.valoresTitulo,
+                valoresLista: document.getElementById('cfg-valores-lista').value.trim() || configSitePadrao.valoresLista,
+                objetivosTitulo: document.getElementById('cfg-objetivos-titulo').value.trim() || configSitePadrao.objetivosTitulo,
+                objetivosLista: document.getElementById('cfg-objetivos-lista').value.trim() || configSitePadrao.objetivosLista,
                 abaEventos: document.getElementById('cfg-aba-eventos').value.trim() || configSitePadrao.abaEventos,
                 abaAgenda: document.getElementById('cfg-aba-agenda').value.trim() || configSitePadrao.abaAgenda,
                 abaNoticias: document.getElementById('cfg-aba-noticias').value.trim() || configSitePadrao.abaNoticias,
@@ -920,7 +1093,7 @@
             logoSelecionadoDataUrl = '';
             salvarEstadoLocal();
             preencherFormConfigSite();
-            alert('✅ Todas as alterações do site, abas, ligas, logótipo e cores foram guardadas!');
+            alert('✅ Todas as alterações do site, títulos, abas, ligas, logótipo e cores foram guardadas!');
         }
 
         function fetchComTimeout(url, options = {}, timeout = TIMEOUT_MS) {

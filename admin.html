@@ -30,7 +30,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
             <div class="flex items-center space-x-3">
                 <div id="admin-logo-box" class="w-10 h-10 rounded-xl bg-academic-blue text-white flex items-center justify-center font-black overflow-hidden border border-white/15">
-                    IS
+                    <img id="admin-header-logo-img" src="img/logo-isombaka.jpeg" alt="Isombaka" class="w-full h-full object-cover" onerror="this.style.display='none'; this.parentNode.innerText='IS';">
                 </div>
                 <div>
                     <span class="block text-[9px] font-extrabold uppercase tracking-widest text-amber-500">Gestão Institucional</span>
@@ -39,7 +39,7 @@
             </div>
             <div id="admin-user-info" class="hidden flex items-center gap-4 text-xs font-bold">
                 <span class="text-emerald-400"><i class="fa-solid fa-circle text-[8px] mr-1"></i> Sistema Online</span>
-                <button onclick="logoutAdmin()" class="px-3 py-1.5 bg-red-600/20 text-red-400 border border-red-500/30 rounded-lg hover:bg-red-600 hover:text-white transition">Sair</button>
+                <button type="button" onclick="logoutAdmin()" class="px-3 py-1.5 bg-red-600/20 text-red-400 border border-red-500/30 rounded-lg hover:bg-red-600 hover:text-white transition">Sair</button>
             </div>
         </div>
     </header>
@@ -75,20 +75,20 @@
 
             <!-- NAVEGAÇÃO DE MÓDULOS DO ADMIN -->
             <div class="flex flex-wrap gap-2 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
-                <button onclick="switchTab('inscricoes')" id="tab-inscricoes" class="admin-tab px-4 py-2.5 rounded-xl text-xs font-extrabold bg-academic-blue text-white transition">
+                <button type="button" onclick="switchTab('inscricoes')" id="tab-inscricoes" class="admin-tab px-4 py-2.5 rounded-xl text-xs font-extrabold bg-academic-blue text-white transition">
                     1. Candidaturas & Códigos
                 </button>
-                <button onclick="switchTab('direcoes')" id="tab-direcoes" class="admin-tab px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-                    2. Direcções (Cursos & Ligas)
+                <button type="button" onclick="switchTab('direcoes')" id="tab-direcoes" class="admin-tab px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                    2. Direcções & Fotos dos Directores
                 </button>
-                <button onclick="switchTab('conteudos')" id="tab-conteudos" class="admin-tab px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                <button type="button" onclick="switchTab('conteudos')" id="tab-conteudos" class="admin-tab px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
                     3. Notícias & Eventos
                 </button>
-                <button onclick="switchTab('biblioteca')" id="tab-biblioteca" class="admin-tab px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                <button type="button" onclick="switchTab('biblioteca')" id="tab-biblioteca" class="admin-tab px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
                     4. Biblioteca Digital
                 </button>
-                <button onclick="switchTab('aparencia')" id="tab-aparencia" class="admin-tab px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-                    5. Aparência & Textos do Site
+                <button type="button" onclick="switchTab('aparencia')" id="tab-aparencia" class="admin-tab px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                    5. Site Completo, Abas, Ligas, Logo & Cores
                 </button>
             </div>
 
@@ -101,7 +101,7 @@
                         <p class="text-xs text-slate-500 mt-1">Aceite cada inscrição para gerar um código único por matrícula e envie diretamente para o e-mail do estudante.</p>
                     </div>
                     <div class="flex items-center gap-3">
-                        <button onclick="carregarInscricoes()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-extrabold flex items-center gap-2 transition">
+                        <button type="button" onclick="carregarInscricoes()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-extrabold flex items-center gap-2 transition">
                             <i class="fa-solid fa-rotate"></i> Atualizar Lista
                         </button>
                     </div>
@@ -134,41 +134,96 @@
                 </div>
             </div>
 
-            <!-- MÓDULO 2: ALTERAÇÕES DE DIRECÇÕES (CURSOS E LIGAS) -->
+            <!-- MÓDULO 2: ALTERAÇÕES DE DIRECÇÕES (CURSOS E LIGAS + IMAGENS DE CADA DIRECTOR) -->
             <div id="panel-direcoes" class="admin-panel hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- DIRECÇÃO DO CURSO / GERAL -->
                 <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
                     <div>
-                        <span class="text-[10px] font-black uppercase text-academic-blue">Estrutura por Curso</span>
-                        <h3 class="text-lg font-black text-navy-900">Editar Direcção do Curso</h3>
+                        <span class="text-[10px] font-black uppercase text-academic-blue">Estrutura por Curso & Direcção Geral</span>
+                        <h3 class="text-lg font-black text-navy-900">Editar Direcção do Curso & Fotos</h3>
                     </div>
-                    <form onsubmit="salvarDirecaoCurso(event)" class="space-y-3">
+                    <form onsubmit="salvarDirecaoCurso(event)" class="space-y-4">
                         <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">Curso</label>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Curso / Órgão</label>
                             <select id="dir-curso-select" onchange="preencherDirecaoCurso()" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold">
+                                <option value="principais">Direcção Geral das Ligas Académicas de Saúde</option>
                                 <option value="Enfermagem">Enfermagem</option>
                                 <option value="Fisioterapia">Fisioterapia</option>
                                 <option value="Farmácia">Farmácia</option>
                                 <option value="Medicina Dentária">Medicina Dentária</option>
                                 <option value="Análises Clínicas">Análises Clínicas</option>
-                                <option value="principais">Direcção Geral (5 Ligas Principais)</option>
                             </select>
                         </div>
-                        <input type="text" id="dir-curso-pres" required placeholder="Presidente do Curso" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs">
-                        <input type="text" id="dir-curso-vice" required placeholder="Vice-Presidente" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs">
-                        <input type="text" id="dir-curso-sec" required placeholder="Secretaria" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs">
-                        <input type="text" id="dir-curso-prec" required placeholder="Coordenador das actividades de Ensino e extensão" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+
+                        <!-- PRESIDENTE -->
+                        <div class="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
+                            <label class="block text-[11px] font-black uppercase text-navy-900">Presidente</label>
+                            <input type="text" id="dir-curso-pres" required placeholder="Nome do Presidente" class="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-xs">
+                            <div class="flex items-center gap-3 pt-1">
+                                <img id="prev-curso-pres-img" src="img/logo-isombaka.jpeg" alt="Foto Presidente" class="w-11 h-11 rounded-xl object-cover border bg-white shrink-0" onerror="this.style.opacity='0.3';">
+                                <input type="file" id="file-curso-pres" accept="image/*" class="hidden" onchange="lerImagemDirector(event, 'dir-curso-pres-foto', 'prev-curso-pres-img')">
+                                <button type="button" onclick="document.getElementById('file-curso-pres').click()" class="px-3 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-lg text-[10px] font-extrabold shrink-0">
+                                    <i class="fa-solid fa-camera mr-1"></i>Foto
+                                </button>
+                                <input type="text" id="dir-curso-pres-foto" oninput="atualizarPreviewImagem('dir-curso-pres-foto', 'prev-curso-pres-img')" placeholder="Caminho/URL da foto" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px]">
+                            </div>
+                        </div>
+
+                        <!-- VICE-PRESIDENTE -->
+                        <div class="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
+                            <label class="block text-[11px] font-black uppercase text-navy-900">Vice-Presidente</label>
+                            <input type="text" id="dir-curso-vice" required placeholder="Nome do Vice-Presidente" class="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-xs">
+                            <div class="flex items-center gap-3 pt-1">
+                                <img id="prev-curso-vice-img" src="img/logo-isombaka.jpeg" alt="Foto Vice-Presidente" class="w-11 h-11 rounded-xl object-cover border bg-white shrink-0" onerror="this.style.opacity='0.3';">
+                                <input type="file" id="file-curso-vice" accept="image/*" class="hidden" onchange="lerImagemDirector(event, 'dir-curso-vice-foto', 'prev-curso-vice-img')">
+                                <button type="button" onclick="document.getElementById('file-curso-vice').click()" class="px-3 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-lg text-[10px] font-extrabold shrink-0">
+                                    <i class="fa-solid fa-camera mr-1"></i>Foto
+                                </button>
+                                <input type="text" id="dir-curso-vice-foto" oninput="atualizarPreviewImagem('dir-curso-vice-foto', 'prev-curso-vice-img')" placeholder="Caminho/URL da foto" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px]">
+                            </div>
+                        </div>
+
+                        <!-- SECRETARIA -->
+                        <div class="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
+                            <label class="block text-[11px] font-black uppercase text-navy-900">Secretaria</label>
+                            <input type="text" id="dir-curso-sec" required placeholder="Nome / Responsável pela Secretaria" class="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-xs">
+                            <div class="flex items-center gap-3 pt-1">
+                                <img id="prev-curso-sec-img" src="img/logo-isombaka.jpeg" alt="Foto Secretaria" class="w-11 h-11 rounded-xl object-cover border bg-white shrink-0" onerror="this.style.opacity='0.3';">
+                                <input type="file" id="file-curso-sec" accept="image/*" class="hidden" onchange="lerImagemDirector(event, 'dir-curso-sec-foto', 'prev-curso-sec-img')">
+                                <button type="button" onclick="document.getElementById('file-curso-sec').click()" class="px-3 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-lg text-[10px] font-extrabold shrink-0">
+                                    <i class="fa-solid fa-camera mr-1"></i>Foto
+                                </button>
+                                <input type="text" id="dir-curso-sec-foto" oninput="atualizarPreviewImagem('dir-curso-sec-foto', 'prev-curso-sec-img')" placeholder="Caminho/URL da foto" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px]">
+                            </div>
+                        </div>
+
+                        <!-- COORDENADOR DAS ACTIVIDADES DE ENSINO E EXTENSÃO -->
+                        <div class="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
+                            <label class="block text-[11px] font-black uppercase text-navy-900">Coordenador das actividades de Ensino e extensão</label>
+                            <input type="text" id="dir-curso-prec" required placeholder="Nome do Coordenador das actividades de Ensino e extensão" class="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-xs">
+                            <div class="flex items-center gap-3 pt-1">
+                                <img id="prev-curso-prec-img" src="img/logo-isombaka.jpeg" alt="Foto Coordenador" class="w-11 h-11 rounded-xl object-cover border bg-white shrink-0" onerror="this.style.opacity='0.3';">
+                                <input type="file" id="file-curso-prec" accept="image/*" class="hidden" onchange="lerImagemDirector(event, 'dir-curso-prec-foto', 'prev-curso-prec-img')">
+                                <button type="button" onclick="document.getElementById('file-curso-prec').click()" class="px-3 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-lg text-[10px] font-extrabold shrink-0">
+                                    <i class="fa-solid fa-camera mr-1"></i>Foto
+                                </button>
+                                <input type="text" id="dir-curso-prec-foto" oninput="atualizarPreviewImagem('dir-curso-prec-foto', 'prev-curso-prec-img')" placeholder="Caminho/URL da foto" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px]">
+                            </div>
+                        </div>
+
                         <button type="submit" class="w-full py-3 bg-academic-blue hover:bg-blue-900 text-white font-black rounded-xl text-xs transition">
-                            Guardar Alterações da Direcção do Curso
+                            Guardar Direcção do Curso & Fotos
                         </button>
                     </form>
                 </div>
 
+                <!-- DIRECÇÃO DE CADA LIGA + IMAGENS DOS DIRECTORES -->
                 <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
                     <div>
                         <span class="text-[10px] font-black uppercase text-emerald-600">Estrutura por Liga</span>
-                        <h3 class="text-lg font-black text-navy-900">Editar Direcção da Liga</h3>
+                        <h3 class="text-lg font-black text-navy-900">Editar Direcção da Liga & Fotos dos Directores</h3>
                     </div>
-                    <form onsubmit="salvarDirecaoLiga(event)" class="space-y-3">
+                    <form onsubmit="salvarDirecaoLiga(event)" class="space-y-4">
                         <div>
                             <label class="block text-xs font-bold text-slate-700 mb-1">Liga Académica</label>
                             <select id="dir-liga-select" onchange="preencherDirecaoLiga()" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold">
@@ -182,12 +237,65 @@
                                 <option value="laemc">LAEMC — Enfermagem em Medicina Crítica</option>
                             </select>
                         </div>
-                        <input type="text" id="dir-liga-pres" required placeholder="Presidente da Liga" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs">
-                        <input type="text" id="dir-liga-vice" required placeholder="Vice-Presidente da Liga" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs">
-                        <input type="text" id="dir-liga-sec" required placeholder="Secretaria da Liga" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs">
-                        <input type="text" id="dir-liga-prec" required placeholder="Docente Preceptor" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+
+                        <!-- PRESIDENTE DA LIGA -->
+                        <div class="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
+                            <label class="block text-[11px] font-black uppercase text-navy-900">Presidente da Liga</label>
+                            <input type="text" id="dir-liga-pres" required placeholder="Nome do Presidente" class="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-xs">
+                            <div class="flex items-center gap-3 pt-1">
+                                <img id="prev-liga-pres-img" src="img/logo-isombaka.jpeg" alt="Foto Presidente Liga" class="w-11 h-11 rounded-xl object-cover border bg-white shrink-0" onerror="this.style.opacity='0.3';">
+                                <input type="file" id="file-liga-pres" accept="image/*" class="hidden" onchange="lerImagemDirector(event, 'dir-liga-pres-foto', 'prev-liga-pres-img')">
+                                <button type="button" onclick="document.getElementById('file-liga-pres').click()" class="px-3 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-lg text-[10px] font-extrabold shrink-0">
+                                    <i class="fa-solid fa-camera mr-1"></i>Foto
+                                </button>
+                                <input type="text" id="dir-liga-pres-foto" oninput="atualizarPreviewImagem('dir-liga-pres-foto', 'prev-liga-pres-img')" placeholder="Caminho/URL da foto" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px]">
+                            </div>
+                        </div>
+
+                        <!-- VICE-PRESIDENTE DA LIGA -->
+                        <div class="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
+                            <label class="block text-[11px] font-black uppercase text-navy-900">Vice-Presidente da Liga</label>
+                            <input type="text" id="dir-liga-vice" required placeholder="Nome do Vice-Presidente" class="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-xs">
+                            <div class="flex items-center gap-3 pt-1">
+                                <img id="prev-liga-vice-img" src="img/logo-isombaka.jpeg" alt="Foto Vice-Presidente Liga" class="w-11 h-11 rounded-xl object-cover border bg-white shrink-0" onerror="this.style.opacity='0.3';">
+                                <input type="file" id="file-liga-vice" accept="image/*" class="hidden" onchange="lerImagemDirector(event, 'dir-liga-vice-foto', 'prev-liga-vice-img')">
+                                <button type="button" onclick="document.getElementById('file-liga-vice').click()" class="px-3 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-lg text-[10px] font-extrabold shrink-0">
+                                    <i class="fa-solid fa-camera mr-1"></i>Foto
+                                </button>
+                                <input type="text" id="dir-liga-vice-foto" oninput="atualizarPreviewImagem('dir-liga-vice-foto', 'prev-liga-vice-img')" placeholder="Caminho/URL da foto" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px]">
+                            </div>
+                        </div>
+
+                        <!-- SECRETARIA DA LIGA -->
+                        <div class="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
+                            <label class="block text-[11px] font-black uppercase text-navy-900">Secretaria da Liga</label>
+                            <input type="text" id="dir-liga-sec" required placeholder="Nome da Secretaria" class="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-xs">
+                            <div class="flex items-center gap-3 pt-1">
+                                <img id="prev-liga-sec-img" src="img/logo-isombaka.jpeg" alt="Foto Secretaria Liga" class="w-11 h-11 rounded-xl object-cover border bg-white shrink-0" onerror="this.style.opacity='0.3';">
+                                <input type="file" id="file-liga-sec" accept="image/*" class="hidden" onchange="lerImagemDirector(event, 'dir-liga-sec-foto', 'prev-liga-sec-img')">
+                                <button type="button" onclick="document.getElementById('file-liga-sec').click()" class="px-3 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-lg text-[10px] font-extrabold shrink-0">
+                                    <i class="fa-solid fa-camera mr-1"></i>Foto
+                                </button>
+                                <input type="text" id="dir-liga-sec-foto" oninput="atualizarPreviewImagem('dir-liga-sec-foto', 'prev-liga-sec-img')" placeholder="Caminho/URL da foto" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px]">
+                            </div>
+                        </div>
+
+                        <!-- DOCENTE PRECEPTOR DA LIGA -->
+                        <div class="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
+                            <label class="block text-[11px] font-black uppercase text-navy-900">Docente Preceptor</label>
+                            <input type="text" id="dir-liga-prec" required placeholder="Nome do Docente Preceptor" class="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-xs">
+                            <div class="flex items-center gap-3 pt-1">
+                                <img id="prev-liga-prec-img" src="img/logo-isombaka.jpeg" alt="Foto Preceptor Liga" class="w-11 h-11 rounded-xl object-cover border bg-white shrink-0" onerror="this.style.opacity='0.3';">
+                                <input type="file" id="file-liga-prec" accept="image/*" class="hidden" onchange="lerImagemDirector(event, 'dir-liga-prec-foto', 'prev-liga-prec-img')">
+                                <button type="button" onclick="document.getElementById('file-liga-prec').click()" class="px-3 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-lg text-[10px] font-extrabold shrink-0">
+                                    <i class="fa-solid fa-camera mr-1"></i>Foto
+                                </button>
+                                <input type="text" id="dir-liga-prec-foto" oninput="atualizarPreviewImagem('dir-liga-prec-foto', 'prev-liga-prec-img')" placeholder="Caminho/URL da foto" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px]">
+                            </div>
+                        </div>
+
                         <button type="submit" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-black rounded-xl text-xs transition">
-                            Guardar Alterações da Direcção da Liga
+                            Guardar Direcção da Liga & Fotos
                         </button>
                     </form>
                 </div>
@@ -266,125 +374,233 @@
                 </div>
             </div>
 
-            <!-- MÓDULO 5: APARÊNCIA, LOGÓTIPO, CORES E DIZERES DO SITE -->
+            <!-- MÓDULO 5: PARTE PRINCIPAL, TODAS AS ABAS, LIGAS, LOGO, CORES E DIZERES -->
             <div id="panel-aparencia" class="admin-panel hidden space-y-6">
-                <form onsubmit="salvarConfigSite(event)" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <!-- LOGÓTIPO E PALETA DE CORES -->
-                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-                        <div>
-                            <span class="text-[10px] font-black uppercase text-academic-blue">Identidade Visual</span>
-                            <h3 class="text-lg font-black text-navy-900">Logótipo e Paleta de Cores</h3>
-                        </div>
-
-                        <input type="file" id="logo-file-input" accept="image/*" class="hidden" onchange="aoSelecionarLogoComputador(event)">
-                        <div class="p-4 bg-slate-50 border-2 border-dashed border-slate-200 rounded-2xl flex items-center gap-4">
-                            <div id="preview-logo-box" class="w-16 h-16 rounded-2xl bg-white border border-slate-200 flex items-center justify-center overflow-hidden shrink-0">
-                                <img id="preview-logo-img" src="img/logo-isombaka.jpeg" alt="Pré-visualização do logótipo" class="w-full h-full object-cover" onerror="this.style.display='none';">
+                <form onsubmit="salvarConfigSite(event)" class="space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- LOGÓTIPO E PALETA DE CORES -->
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                            <div>
+                                <span class="text-[10px] font-black uppercase text-academic-blue">Identidade Visual</span>
+                                <h3 class="text-lg font-black text-navy-900">Logótipo e Paleta de Cores</h3>
                             </div>
-                            <div class="space-y-2 flex-grow">
-                                <button type="button" onclick="document.getElementById('logo-file-input').click()" class="px-3.5 py-2 bg-academic-blue hover:bg-blue-900 text-white rounded-xl text-xs font-extrabold inline-flex items-center gap-2 transition">
-                                    <i class="fa-solid fa-image"></i> Alterar Logo do Computador
+
+                            <input type="file" id="logo-file-input" accept="image/*" class="hidden" onchange="aoSelecionarLogoComputador(event)">
+                            <div class="p-4 bg-slate-50 border-2 border-dashed border-slate-200 rounded-2xl flex items-center gap-4">
+                                <div id="preview-logo-box" class="w-16 h-16 rounded-2xl bg-white border border-slate-200 flex items-center justify-center overflow-hidden shrink-0">
+                                    <img id="preview-logo-img" src="img/logo-isombaka.jpeg" alt="Pré-visualização do logótipo" class="w-full h-full object-cover" onerror="this.style.display='none';">
+                                </div>
+                                <div class="space-y-2 flex-grow">
+                                    <button type="button" onclick="document.getElementById('logo-file-input').click()" class="px-3.5 py-2 bg-academic-blue hover:bg-blue-900 text-white rounded-xl text-xs font-extrabold inline-flex items-center gap-2 transition">
+                                        <i class="fa-solid fa-image"></i> Alterar Logo do Computador
+                                    </button>
+                                    <input type="text" id="cfg-logo-url" oninput="atualizarPreviewImagem('cfg-logo-url', 'preview-logo-img')" placeholder="Ou caminho / URL do logo (ex: img/logo-isombaka.jpeg)" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4 pt-2">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Cor Principal</label>
+                                    <div class="flex items-center gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200">
+                                        <input type="color" id="cfg-cor-primaria" value="#1E3A8A" onchange="aplicarCoresNoAdmin()" class="w-9 h-8 rounded cursor-pointer border-0 bg-transparent">
+                                        <span id="hex-cor-primaria" class="text-xs font-mono font-bold text-slate-700">#1E3A8A</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Cor Destaque / Ouro</label>
+                                    <div class="flex items-center gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200">
+                                        <input type="color" id="cfg-cor-destaque" value="#D97706" onchange="aplicarCoresNoAdmin()" class="w-9 h-8 rounded cursor-pointer border-0 bg-transparent">
+                                        <span id="hex-cor-destaque" class="text-xs font-mono font-bold text-slate-700">#D97706</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Cor Secundária / Ações</label>
+                                    <div class="flex items-center gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200">
+                                        <input type="color" id="cfg-cor-secundaria" value="#059669" onchange="aplicarCoresNoAdmin()" class="w-9 h-8 rounded cursor-pointer border-0 bg-transparent">
+                                        <span id="hex-cor-secundaria" class="text-xs font-mono font-bold text-slate-700">#059669</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Fundo Escuro (Topo/Rodapé)</label>
+                                    <div class="flex items-center gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200">
+                                        <input type="color" id="cfg-cor-escura" value="#0F1A30" onchange="aplicarCoresNoAdmin()" class="w-9 h-8 rounded cursor-pointer border-0 bg-transparent">
+                                        <span id="hex-cor-escura" class="text-xs font-mono font-bold text-slate-700">#0F1A30</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="pt-2 flex gap-2">
+                                <button type="button" onclick="reporCoresPadrao()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition">
+                                    Repor Cores Padrão
                                 </button>
-                                <input type="text" id="cfg-logo-url" placeholder="Ou caminho / URL do logo (ex: img/logo-isombaka.jpeg)" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs">
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-2 gap-4 pt-2">
+                        <!-- PARTE PRINCIPAL (INÍCIO) & CONTACTOS -->
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
                             <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">Cor Principal</label>
-                                <div class="flex items-center gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200">
-                                    <input type="color" id="cfg-cor-primaria" value="#1E3A8A" onchange="aplicarCoresNoAdmin()" class="w-9 h-8 rounded cursor-pointer border-0 bg-transparent">
-                                    <span id="hex-cor-primaria" class="text-xs font-mono font-bold text-slate-700">#1E3A8A</span>
+                                <span class="text-[10px] font-black uppercase text-emerald-600">Parte Principal (Início)</span>
+                                <h3 class="text-lg font-black text-navy-900">Dizeres Principais e Contactos</h3>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Nome / Título do Portal</label>
+                                    <input type="text" id="cfg-titulo-portal" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Selo / Subtítulo do Topo</label>
+                                    <input type="text" id="cfg-subtitulo-hero" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs">
                                 </div>
                             </div>
+
                             <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">Cor Destaque / Ouro</label>
-                                <div class="flex items-center gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200">
-                                    <input type="color" id="cfg-cor-destaque" value="#D97706" onchange="aplicarCoresNoAdmin()" class="w-9 h-8 rounded cursor-pointer border-0 bg-transparent">
-                                    <span id="hex-cor-destaque" class="text-xs font-mono font-bold text-slate-700">#D97706</span>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Título Principal (Início)</label>
+                                <input type="text" id="cfg-titulo-hero" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold">
+                            </div>
+
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Texto de Apresentação (Início)</label>
+                                <textarea id="cfg-texto-hero" rows="2" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs"></textarea>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-700 mb-1">WhatsApp</label>
+                                    <input type="text" id="cfg-whatsapp" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-700 mb-1">E-mail</label>
+                                    <input type="text" id="cfg-email" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Localização / Campus</label>
+                                    <input type="text" id="cfg-local" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
                                 </div>
                             </div>
+                        </div>
+                    </div>
+
+                    <!-- TODAS AS ABAS: SOBRE, EVENTOS, AGENDA, NOTÍCIAS, INSCREVER-SE, MEMBROS, BIBLIOTECA & RODAPÉ -->
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
+                        <div>
+                            <span class="text-[10px] font-black uppercase text-amber-600">Todas as Abas do Site</span>
+                            <h3 class="text-lg font-black text-navy-900">Editar Aba Sobre, Abas Operacionais e Rodapé</h3>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">Cor Secundária / Ações</label>
-                                <div class="flex items-center gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200">
-                                    <input type="color" id="cfg-cor-secundaria" value="#059669" onchange="aplicarCoresNoAdmin()" class="w-9 h-8 rounded cursor-pointer border-0 bg-transparent">
-                                    <span id="hex-cor-secundaria" class="text-xs font-mono font-bold text-slate-700">#059669</span>
-                                </div>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Aba Sobre — Quem Somos</label>
+                                <textarea id="cfg-sobre-intro" rows="2" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs"></textarea>
                             </div>
                             <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">Fundo Escuro (Topo/Rodapé)</label>
-                                <div class="flex items-center gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200">
-                                    <input type="color" id="cfg-cor-escura" value="#0F1A30" onchange="aplicarCoresNoAdmin()" class="w-9 h-8 rounded cursor-pointer border-0 bg-transparent">
-                                    <span id="hex-cor-escura" class="text-xs font-mono font-bold text-slate-700">#0F1A30</span>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Aba Sobre — Fundação / Origem</label>
+                                <textarea id="cfg-fundacao" rows="2" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Aba Sobre — Missão</label>
+                                <textarea id="cfg-missao" rows="2" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Aba Sobre — Visão</label>
+                                <textarea id="cfg-visao" rows="2" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 border-t border-slate-100">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Aba Eventos — Título</label>
+                                <input type="text" id="cfg-aba-eventos" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Aba Agenda — Título</label>
+                                <input type="text" id="cfg-aba-agenda" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Aba Notícias — Título</label>
+                                <input type="text" id="cfg-aba-noticias" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Aba Inscrever-se — Instrução</label>
+                                <input type="text" id="cfg-aba-inscrever" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Aba Membros — Instrução</label>
+                                <input type="text" id="cfg-aba-membros" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Aba Biblioteca — Aviso de Acesso</label>
+                                <input type="text" id="cfg-aba-biblioteca" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Texto do Rodapé</label>
+                            <input type="text" id="cfg-rodape" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                        </div>
+                    </div>
+
+                    <!-- INFORMAÇÕES DE CADA LIGA ACADÉMICA -->
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                            <div>
+                                <span class="text-[10px] font-black uppercase text-academic-blue">Aba Ligas Académicas</span>
+                                <h3 class="text-lg font-black text-navy-900">Editar Dados e Descrição de Cada Liga</h3>
+                            </div>
+                            <select id="cfg-liga-editar-select" onchange="preencherEditorLigaConfig()" class="px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold">
+                                <option value="laas">LAAS — Liga de Anatomia Sistémica</option>
+                                <option value="lafc">LAFC — Liga de Farmacologia Clínica</option>
+                                <option value="laep">LAEP — Liga de Enfermagem em Pediatria</option>
+                                <option value="laescf">LAESCF — Liga de Saúde Comunitária e Familiar</option>
+                                <option value="laeci">LAECI — Enfermagem em Cuidados Intensivos</option>
+                                <option value="laego">LAEGO — Enfermagem em Ginecologia e Obstetrícia</option>
+                                <option value="lafem">LAFEM — Enfermagem em Feridas e Estomaterapia</option>
+                                <option value="laemc">LAEMC — Enfermagem em Medicina Crítica</option>
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Nome da Liga</label>
+                                <input type="text" id="cfg-liga-nome" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Estado (Ex: Activa, Inscrições abertas)</label>
+                                <input type="text" id="cfg-liga-estado" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Rótulo de Cursos</label>
+                                <input type="text" id="cfg-liga-cursos-label" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 items-center">
+                            <div class="md:col-span-2">
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Descrição / Nota Introdutória da Liga</label>
+                                <textarea id="cfg-liga-desc" rows="2" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs"></textarea>
+                            </div>
+                            <div class="flex items-center gap-3 bg-slate-50 p-3 rounded-2xl border border-slate-200">
+                                <img id="prev-liga-logo-img" src="img/logo-isombaka.jpeg" alt="Logo Liga" class="w-12 h-12 rounded-xl object-cover border bg-white shrink-0" onerror="this.style.opacity='0.3';">
+                                <input type="file" id="file-liga-logo" accept="image/*" class="hidden" onchange="lerImagemDirector(event, 'cfg-liga-logo', 'prev-liga-logo-img')">
+                                <div class="space-y-1.5 flex-grow">
+                                    <button type="button" onclick="document.getElementById('file-liga-logo').click()" class="px-2.5 py-1 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-lg text-[10px] font-extrabold">
+                                        Logo Liga
+                                    </button>
+                                    <input type="text" id="cfg-liga-logo" oninput="atualizarPreviewImagem('cfg-liga-logo', 'prev-liga-logo-img')" placeholder="Caminho/URL logo" class="w-full px-2 py-1 bg-white border border-slate-200 rounded-lg text-[10px]">
                                 </div>
                             </div>
                         </div>
 
-                        <div class="pt-2 flex gap-2">
-                            <button type="button" onclick="reporCoresPadrao()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition">
-                                Repor Cores Padrão
+                        <div class="flex justify-end">
+                            <button type="button" onclick="aplicarDadosLigaNoEstado()" class="px-4 py-2 bg-academic-blue hover:bg-blue-900 text-white rounded-xl text-xs font-extrabold transition">
+                                Aplicar Alterações Desta Liga
                             </button>
                         </div>
                     </div>
 
-                    <!-- DIZERES E INFORMAÇÕES GERAIS DO SITE -->
-                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-                        <div>
-                            <span class="text-[10px] font-black uppercase text-emerald-600">Conteúdo Institucional</span>
-                            <h3 class="text-lg font-black text-navy-900">Dizeres e Informações do Site</h3>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div>
-                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Nome / Título do Portal</label>
-                                <input type="text" id="cfg-titulo-portal" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold">
-                            </div>
-                            <div>
-                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Selo / Subtítulo do Topo</label>
-                                <input type="text" id="cfg-subtitulo-hero" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs">
-                            </div>
-                        </div>
-
-                        <div>
-                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Título Principal (Início)</label>
-                            <input type="text" id="cfg-titulo-hero" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold">
-                        </div>
-
-                        <div>
-                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Texto de Apresentação (Início)</label>
-                            <textarea id="cfg-texto-hero" rows="2" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs"></textarea>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div>
-                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Missão (Sobre)</label>
-                                <textarea id="cfg-missao" rows="2" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs"></textarea>
-                            </div>
-                            <div>
-                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Visão (Sobre)</label>
-                                <textarea id="cfg-visao" rows="2" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs"></textarea>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                            <div>
-                                <label class="block text-[11px] font-bold text-slate-700 mb-1">WhatsApp</label>
-                                <input type="text" id="cfg-whatsapp" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
-                            </div>
-                            <div>
-                                <label class="block text-[11px] font-bold text-slate-700 mb-1">E-mail</label>
-                                <input type="text" id="cfg-email" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
-                            </div>
-                            <div>
-                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Localização / Campus</label>
-                                <input type="text" id="cfg-local" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
-                            </div>
-                        </div>
-
-                        <button type="submit" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-black rounded-xl text-xs transition shadow-md">
-                            Guardar Todas as Alterações do Site
-                        </button>
-                    </div>
+                    <button type="submit" class="w-full py-4 bg-emerald-600 hover:bg-emerald-700 text-white font-black rounded-2xl text-xs transition shadow-md">
+                        Guardar Toda a Configuração do Site, Abas, Ligas, Logo e Cores
+                    </button>
                 </form>
             </div>
 
@@ -416,8 +632,17 @@
             subtituloHero: 'Isombaka — Excelência Científica, Clínica & Humana',
             tituloHero: 'Ligas Académicas de Saúde da Isombaka',
             textoHero: 'Núcleos estudantis de alta performance académica, sob orientação docente especializada, concebidos para transformar o conhecimento teórico em prática clínica de excelência, investigação científica rigorosa e impacto social direto nas comunidades de Benguela.',
+            sobreIntro: 'As Ligas Académicas de Saúde da Isombaka constituem organizações estudantis autónomas, sem fins lucrativos e de carácter estritamente científico, pedagógico e assistencial, instituídas no seio da Isombaka (Benguela, Angola).',
+            fundacao: 'O movimento de fundação das Ligas Académicas de Saúde na Isombaka nasceu da visão conjunta de estudantes pioneiros e do corpo docente de Ciências da Saúde em Benguela, com o objetivo de institucionalizar núcleos permanentes de aprofundamento clínico e investigação científica.',
             missao: 'Promover a formação integral, crítica e humanizada dos estudantes de ciências da saúde da Isombaka através da integração contínua entre ensino aprofundado, investigação científica aplicada, extensão comunitária e voluntariado.',
             visao: 'Consolidar-se como a principal referência em formação complementar estudantil na área da saúde em Angola, destacando-se pela qualidade rigorosa das suas ligas académicas e pela relevância da sua produção científica.',
+            abaEventos: 'Eventos Científicos & Campanhas Comunitárias',
+            abaAgenda: 'Agenda Académica das Ligas',
+            abaNoticias: 'Notícias & Publicações Científicas',
+            abaInscrever: 'Apenas matrículas oficiais ativas da Isombaka são aceites pelo sistema. Após aprovação pela direcção da liga, receberá o seu código exclusivo de membro por e-mail.',
+            abaMembros: 'Insira o seu número de matrícula e o código de acesso enviado por e-mail para desbloquear automaticamente a Biblioteca Digital.',
+            abaBiblioteca: 'Apenas membros validados das ligas têm acesso ao acervo digital. Inicie sessão na área de membros com o seu código institucional para desbloquear automaticamente.',
+            rodape: '© 2026 Ligas Académicas de Saúde da Isombaka. Todos os direitos reservados.',
             whatsapp: '+244 926 077 847',
             email: 'angeloenoc40@gmail.com',
             local: 'Campus Isombaka, Benguela, Angola'
@@ -427,32 +652,99 @@
 
         let codigosEmitidos = JSON.parse(localStorage.getItem('isombaka_codigos_emitidos') || '[]');
         let direcoesCursos = JSON.parse(localStorage.getItem('isombaka_direcoes_cursos') || 'null') || {
-            principais: { pres: 'Prof. Dr. Mário Santos', vice: 'Prof. Dra. Teresa Lima', sec: 'Secretariado Geral das Ligas', prec: 'Dr. Armando Kanjila' },
-            'Enfermagem': { pres: 'Enf. Sofia Domingos', vice: 'Enf. Maria José', sec: 'Secretariado de Enfermagem', prec: 'Prof. Ana Paula' },
-            'Fisioterapia': { pres: 'Dr. Manuel Silva', vice: 'Ana Costa', sec: 'Secretariado de Fisioterapia', prec: 'Prof. Dr. Mário Santos' },
-            'Farmácia': { pres: 'Dra. Beatriz Sousa', vice: 'João Pedro', sec: 'Secretariado de Farmácia', prec: 'Prof. Dra. Teresa Lima' },
-            'Medicina Dentária': { pres: 'Dr. Samuel Kapele', vice: 'Rosa Mbala', sec: 'Secretariado de Medicina Dentária', prec: 'Prof. Dra. Cristina Matos' },
-            'Análises Clínicas': { pres: 'Dr. Nelson Bunga', vice: 'Teresa Chimuco', sec: 'Secretariado de Análises Clínicas', prec: 'Prof. Dr. Roberto Silva' }
+            principais: {
+                pres: 'Prof. Dr. Mário Santos', presFoto: 'img/logo-isombaka.jpeg',
+                vice: 'Prof. Dra. Teresa Lima', viceFoto: 'img/logo-isombaka.jpeg',
+                sec: 'Secretariado Geral das Ligas', secFoto: 'img/logo-isombaka.jpeg',
+                prec: 'Dr. Armando Kanjila', precFoto: 'img/logo-isombaka.jpeg'
+            },
+            'Enfermagem': {
+                pres: 'Enf. Sofia Domingos', presFoto: 'img/logo-isombaka.jpeg',
+                vice: 'Enf. Maria José', viceFoto: 'img/logo-isombaka.jpeg',
+                sec: 'Secretariado de Enfermagem', secFoto: 'img/logo-isombaka.jpeg',
+                prec: 'Prof. Ana Paula', precFoto: 'img/logo-isombaka.jpeg'
+            },
+            'Fisioterapia': {
+                pres: 'Dr. Manuel Silva', presFoto: 'img/logo-isombaka.jpeg',
+                vice: 'Ana Costa', viceFoto: 'img/logo-isombaka.jpeg',
+                sec: 'Secretariado de Fisioterapia', secFoto: 'img/logo-isombaka.jpeg',
+                prec: 'Prof. Dr. Mário Santos', precFoto: 'img/logo-isombaka.jpeg'
+            },
+            'Farmácia': {
+                pres: 'Dra. Beatriz Sousa', presFoto: 'img/logo-isombaka.jpeg',
+                vice: 'João Pedro', viceFoto: 'img/logo-isombaka.jpeg',
+                sec: 'Secretariado de Farmácia', secFoto: 'img/logo-isombaka.jpeg',
+                prec: 'Prof. Dra. Teresa Lima', precFoto: 'img/logo-isombaka.jpeg'
+            },
+            'Medicina Dentária': {
+                pres: 'Dr. Samuel Kapele', presFoto: 'img/logo-isombaka.jpeg',
+                vice: 'Rosa Mbala', viceFoto: 'img/logo-isombaka.jpeg',
+                sec: 'Secretariado de Medicina Dentária', secFoto: 'img/logo-isombaka.jpeg',
+                prec: 'Prof. Dra. Cristina Matos', precFoto: 'img/logo-isombaka.jpeg'
+            },
+            'Análises Clínicas': {
+                pres: 'Dr. Nelson Bunga', presFoto: 'img/logo-isombaka.jpeg',
+                vice: 'Teresa Chimuco', viceFoto: 'img/logo-isombaka.jpeg',
+                sec: 'Secretariado de Análises Clínicas', secFoto: 'img/logo-isombaka.jpeg',
+                prec: 'Prof. Dr. Roberto Silva', precFoto: 'img/logo-isombaka.jpeg'
+            }
         };
+
         let direcoesLigas = JSON.parse(localStorage.getItem('isombaka_direcoes_ligas') || 'null') || {
-            laas: { pres: 'Dr. Manuel Silva', vice: 'Ana Costa', sec: 'Carlos Alberto', prec: 'Prof. Dr. Mário Santos' },
-            lafc: { pres: 'Dra. Beatriz Sousa', vice: 'João Pedro', sec: 'Helena Matos', prec: 'Prof. Dra. Teresa Lima' },
-            laep: { pres: 'Enf. Sofia Domingos', vice: 'Paula Vicente', sec: 'Rui Manuel', prec: 'Prof. Ana Paula' },
-            laescf: { pres: 'Dr. Armando Kanjila', vice: 'Rosa Tati', sec: 'Miguel Ângelo', prec: 'Prof. Dr. Carlos Bento' },
-            laeci: { pres: 'Dr. Nelson Bunga', vice: 'Teresa Chimuco', sec: 'Dino Cavela', prec: 'Prof. Dr. Roberto Silva' },
-            laego: { pres: 'Enf. Maria José', vice: 'Carla Dias', sec: 'Marta Lemos', prec: 'Prof. Dra. Helena Gomes' },
-            lafem: { pres: 'Enf. Paulo Antunes', vice: 'Joana Cossa', sec: 'Emanuel Tati', prec: 'Prof. Dr. Armando Santos' },
-            laemc: { pres: 'Dr. Samuel Kapele', vice: 'Rosa Mbala', sec: 'Braulio Junior', prec: 'Prof. Dra. Cristina Matos' }
+            laas: { pres: 'Dr. Manuel Silva', presFoto: 'img/logo-isombaka.jpeg', vice: 'Ana Costa', viceFoto: 'img/logo-isombaka.jpeg', sec: 'Carlos Alberto', secFoto: 'img/logo-isombaka.jpeg', prec: 'Prof. Dr. Mário Santos', precFoto: 'img/logo-isombaka.jpeg' },
+            lafc: { pres: 'Dra. Beatriz Sousa', presFoto: 'img/logo-isombaka.jpeg', vice: 'João Pedro', viceFoto: 'img/logo-isombaka.jpeg', sec: 'Helena Matos', secFoto: 'img/logo-isombaka.jpeg', prec: 'Prof. Dra. Teresa Lima', precFoto: 'img/logo-isombaka.jpeg' },
+            laep: { pres: 'Enf. Sofia Domingos', presFoto: 'img/logo-isombaka.jpeg', vice: 'Paula Vicente', viceFoto: 'img/logo-isombaka.jpeg', sec: 'Rui Manuel', secFoto: 'img/logo-isombaka.jpeg', prec: 'Prof. Ana Paula', precFoto: 'img/logo-isombaka.jpeg' },
+            laescf: { pres: 'Dr. Armando Kanjila', presFoto: 'img/logo-isombaka.jpeg', vice: 'Rosa Tati', viceFoto: 'img/logo-isombaka.jpeg', sec: 'Miguel Ângelo', secFoto: 'img/logo-isombaka.jpeg', prec: 'Prof. Dr. Carlos Bento', precFoto: 'img/logo-isombaka.jpeg' },
+            laeci: { pres: 'Dr. Nelson Bunga', presFoto: 'img/logo-isombaka.jpeg', vice: 'Teresa Chimuco', viceFoto: 'img/logo-isombaka.jpeg', sec: 'Dino Cavela', secFoto: 'img/logo-isombaka.jpeg', prec: 'Prof. Dr. Roberto Silva', precFoto: 'img/logo-isombaka.jpeg' },
+            laego: { pres: 'Enf. Maria José', presFoto: 'img/logo-isombaka.jpeg', vice: 'Carla Dias', viceFoto: 'img/logo-isombaka.jpeg', sec: 'Marta Lemos', secFoto: 'img/logo-isombaka.jpeg', prec: 'Prof. Dra. Helena Gomes', precFoto: 'img/logo-isombaka.jpeg' },
+            lafem: { pres: 'Enf. Paulo Antunes', presFoto: 'img/logo-isombaka.jpeg', vice: 'Joana Cossa', viceFoto: 'img/logo-isombaka.jpeg', sec: 'Emanuel Tati', secFoto: 'img/logo-isombaka.jpeg', prec: 'Prof. Dr. Armando Santos', precFoto: 'img/logo-isombaka.jpeg' },
+            laemc: { pres: 'Dr. Samuel Kapele', presFoto: 'img/logo-isombaka.jpeg', vice: 'Rosa Mbala', viceFoto: 'img/logo-isombaka.jpeg', sec: 'Braulio Junior', secFoto: 'img/logo-isombaka.jpeg', prec: 'Prof. Dra. Cristina Matos', precFoto: 'img/logo-isombaka.jpeg' }
         };
+
+        let ligasConfigAdmin = JSON.parse(localStorage.getItem('isombaka_ligas_config') || 'null') || {
+            laas: { nome: 'Liga de Anatomia Sistémica', estado: 'Activa', cursoLabel: 'Enfermagem • Fisioterapia • Med. Dentária', logo: 'img/laas.jpeg', desc: 'Dedicada ao estudo morfológico aprofundado, dissecação guiada e correlação anatomoclínica aplicada ao diagnóstico e aos procedimentos invasivos em ciências da saúde.' },
+            lafc: { nome: 'Liga de Farmacologia Clínica', estado: 'Inscrições abertas', cursoLabel: 'Enfermagem • Farmácia • Med. Dentária', logo: 'img/lafc.jpeg', desc: 'Focada na farmacocinética, farmacodinâmica, prevenção de interações medicamentosas graves, farmacovigilância hospitalar e uso racional de fármacos.' },
+            laep: { nome: 'Liga de Enfermagem em Pediatria', estado: 'Activa', cursoLabel: 'Enfermagem • Fisioterapia', logo: 'img/laep.jpeg', desc: 'Especializada na assistência integral ao recém-nascido, criança e adolescente, abrangendo puericultura, imunização, nutrição infantil e urgências pediátricas.' },
+            laescf: { nome: 'Liga de Saúde Comunitária e Familiar', estado: 'Activa', cursoLabel: 'Enfermagem • Análises Clínicas • Saúde Pública', logo: 'img/laescf.jpeg', desc: 'Atua na linha de frente da atenção primária à saúde, epidemiologia de campo, visitas domiciliares e campanhas de prevenção de endemias em Benguela.' },
+            laeci: { nome: 'Enfermagem em Cuidados Intensivos', estado: 'Inscrições abertas', cursoLabel: 'Enfermagem • Fisioterapia • Análises Clínicas', logo: 'img/laeci.jpeg', desc: 'Capacitação intensiva em suporte avançado de vida, ventilação mecânica, monitorização multiparamétrica e assistência humanizada ao paciente crítico em UCI.' },
+            laego: { nome: 'Enfermagem em Ginecologia e Obstetrícia', estado: 'Activa', cursoLabel: 'Enfermagem • Análises Clínicas', logo: 'img/laego.jpeg', desc: 'Dedicada à saúde integral da mulher, acompanhamento pré-natal de alto e baixo risco, assistência ao parto humanizado, puerpério e planeamento familiar.' },
+            lafem: { nome: 'Enfermagem em Feridas e Estomaterapia', estado: 'Activa', cursoLabel: 'Enfermagem • Farmácia', logo: 'img/lafem.jpeg', desc: 'Estudo avançado de cicatrização tecidual, avaliação de feridas complexas, tecnologias em coberturas terapêuticas, cuidados com estomias e incontinências.' },
+            laemc: { nome: 'Enfermagem em Medicina Crítica', estado: 'Inscrições abertas', cursoLabel: 'Enfermagem • Med. Dentária • Análises Clínicas', logo: 'img/laemc.jpeg', desc: 'Focada no atendimento pré-hospitalar, abordagem sistematizada ao politraumatizado, emergências cardiovasculares e resposta rápida a situações críticas.' }
+        };
+
         let noticiasAdmin = JSON.parse(localStorage.getItem('isombaka_noticias') || '[]');
         let eventosAdmin = JSON.parse(localStorage.getItem('isombaka_eventos') || '[]');
         let bibliotecaAdmin = JSON.parse(localStorage.getItem('isombaka_biblioteca_docs') || '[]');
+
+        function atualizarPreviewImagem(inputId, imgId) {
+            const val = (document.getElementById(inputId)?.value || '').trim();
+            const img = document.getElementById(imgId);
+            if (!img) return;
+            if (val) {
+                img.src = val;
+                img.style.opacity = '1';
+                img.style.display = 'block';
+            }
+        }
+
+        function lerImagemDirector(event, targetInputId, targetImgId) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                const inputEl = document.getElementById(targetInputId);
+                if (inputEl) inputEl.value = reader.result;
+                atualizarPreviewImagem(targetInputId, targetImgId);
+            };
+            reader.readAsDataURL(file);
+        }
 
         function salvarEstadoLocal() {
             localStorage.setItem('isombaka_config_site', JSON.stringify(configSite));
             localStorage.setItem('isombaka_codigos_emitidos', JSON.stringify(codigosEmitidos));
             localStorage.setItem('isombaka_direcoes_cursos', JSON.stringify(direcoesCursos));
             localStorage.setItem('isombaka_direcoes_ligas', JSON.stringify(direcoesLigas));
+            localStorage.setItem('isombaka_ligas_config', JSON.stringify(ligasConfigAdmin));
             localStorage.setItem('isombaka_noticias', JSON.stringify(noticiasAdmin));
             localStorage.setItem('isombaka_eventos', JSON.stringify(eventosAdmin));
             localStorage.setItem('isombaka_biblioteca_docs', JSON.stringify(bibliotecaAdmin));
@@ -467,6 +759,7 @@
                             configSite,
                             direcoesCursos,
                             direcoesLigas,
+                            ligasConfig: ligasConfigAdmin,
                             noticias: noticiasAdmin,
                             eventos: eventosAdmin,
                             biblioteca: bibliotecaAdmin
@@ -486,18 +779,62 @@
             document.getElementById('cfg-subtitulo-hero').value = configSite.subtituloHero || '';
             document.getElementById('cfg-titulo-hero').value = configSite.tituloHero || '';
             document.getElementById('cfg-texto-hero').value = configSite.textoHero || '';
+            document.getElementById('cfg-sobre-intro').value = configSite.sobreIntro || '';
+            document.getElementById('cfg-fundacao').value = configSite.fundacao || '';
             document.getElementById('cfg-missao').value = configSite.missao || '';
             document.getElementById('cfg-visao').value = configSite.visao || '';
+            document.getElementById('cfg-aba-eventos').value = configSite.abaEventos || '';
+            document.getElementById('cfg-aba-agenda').value = configSite.abaAgenda || '';
+            document.getElementById('cfg-aba-noticias').value = configSite.abaNoticias || '';
+            document.getElementById('cfg-aba-inscrever').value = configSite.abaInscrever || '';
+            document.getElementById('cfg-aba-membros').value = configSite.abaMembros || '';
+            document.getElementById('cfg-aba-biblioteca').value = configSite.abaBiblioteca || '';
+            document.getElementById('cfg-rodape').value = configSite.rodape || '';
             document.getElementById('cfg-whatsapp').value = configSite.whatsapp || '';
             document.getElementById('cfg-email').value = configSite.email || '';
             document.getElementById('cfg-local').value = configSite.local || '';
 
             const img = document.getElementById('preview-logo-img');
+            const headerImg = document.getElementById('admin-header-logo-img');
             if (img && configSite.logo) {
                 img.src = configSite.logo;
                 img.style.display = 'block';
             }
+            if (headerImg && configSite.logo) {
+                headerImg.src = configSite.logo;
+                headerImg.style.display = 'block';
+            }
+            if (document.getElementById('admin-footer-text') && configSite.rodape) {
+                document.getElementById('admin-footer-text').innerText = configSite.rodape;
+            }
             aplicarCoresNoAdmin();
+            preencherEditorLigaConfig();
+        }
+
+        function preencherEditorLigaConfig() {
+            const id = document.getElementById('cfg-liga-editar-select')?.value;
+            const info = ligasConfigAdmin[id];
+            if (!info) return;
+            document.getElementById('cfg-liga-nome').value = info.nome || '';
+            document.getElementById('cfg-liga-estado').value = info.estado || '';
+            document.getElementById('cfg-liga-cursos-label').value = info.cursoLabel || '';
+            document.getElementById('cfg-liga-desc').value = info.desc || '';
+            document.getElementById('cfg-liga-logo').value = info.logo || '';
+            atualizarPreviewImagem('cfg-liga-logo', 'prev-liga-logo-img');
+        }
+
+        function aplicarDadosLigaNoEstado() {
+            const id = document.getElementById('cfg-liga-editar-select')?.value;
+            if (!id) return;
+            ligasConfigAdmin[id] = {
+                nome: document.getElementById('cfg-liga-nome').value.trim(),
+                estado: document.getElementById('cfg-liga-estado').value.trim(),
+                cursoLabel: document.getElementById('cfg-liga-cursos-label').value.trim(),
+                desc: document.getElementById('cfg-liga-desc').value.trim(),
+                logo: document.getElementById('cfg-liga-logo').value.trim() || 'img/logo-isombaka.jpeg'
+            };
+            salvarEstadoLocal();
+            alert('✅ Dados da liga atualizados!');
         }
 
         function aplicarCoresNoAdmin() {
@@ -543,6 +880,17 @@
 
         function salvarConfigSite(e) {
             e.preventDefault();
+            const ligaSelId = document.getElementById('cfg-liga-editar-select')?.value;
+            if (ligaSelId && document.getElementById('cfg-liga-nome')?.value.trim()) {
+                ligasConfigAdmin[ligaSelId] = {
+                    nome: document.getElementById('cfg-liga-nome').value.trim(),
+                    estado: document.getElementById('cfg-liga-estado').value.trim(),
+                    cursoLabel: document.getElementById('cfg-liga-cursos-label').value.trim(),
+                    desc: document.getElementById('cfg-liga-desc').value.trim(),
+                    logo: document.getElementById('cfg-liga-logo').value.trim() || 'img/logo-isombaka.jpeg'
+                };
+            }
+
             const logoUrlInput = document.getElementById('cfg-logo-url').value.trim();
             configSite = {
                 logo: logoSelecionadoDataUrl || logoUrlInput || configSite.logo || configSitePadrao.logo,
@@ -554,16 +902,25 @@
                 subtituloHero: document.getElementById('cfg-subtitulo-hero').value.trim() || configSitePadrao.subtituloHero,
                 tituloHero: document.getElementById('cfg-titulo-hero').value.trim() || configSitePadrao.tituloHero,
                 textoHero: document.getElementById('cfg-texto-hero').value.trim() || configSitePadrao.textoHero,
+                sobreIntro: document.getElementById('cfg-sobre-intro').value.trim() || configSitePadrao.sobreIntro,
+                fundacao: document.getElementById('cfg-fundacao').value.trim() || configSitePadrao.fundacao,
                 missao: document.getElementById('cfg-missao').value.trim() || configSitePadrao.missao,
                 visao: document.getElementById('cfg-visao').value.trim() || configSitePadrao.visao,
+                abaEventos: document.getElementById('cfg-aba-eventos').value.trim() || configSitePadrao.abaEventos,
+                abaAgenda: document.getElementById('cfg-aba-agenda').value.trim() || configSitePadrao.abaAgenda,
+                abaNoticias: document.getElementById('cfg-aba-noticias').value.trim() || configSitePadrao.abaNoticias,
+                abaInscrever: document.getElementById('cfg-aba-inscrever').value.trim() || configSitePadrao.abaInscrever,
+                abaMembros: document.getElementById('cfg-aba-membros').value.trim() || configSitePadrao.abaMembros,
+                abaBiblioteca: document.getElementById('cfg-aba-biblioteca').value.trim() || configSitePadrao.abaBiblioteca,
+                rodape: document.getElementById('cfg-rodape').value.trim() || configSitePadrao.rodape,
                 whatsapp: document.getElementById('cfg-whatsapp').value.trim() || configSitePadrao.whatsapp,
                 email: document.getElementById('cfg-email').value.trim() || configSitePadrao.email,
                 local: document.getElementById('cfg-local').value.trim() || configSitePadrao.local
             };
             logoSelecionadoDataUrl = '';
             salvarEstadoLocal();
-            aplicarCoresNoAdmin();
-            alert('✅ Alterações de logótipo, cores e dizeres do site guardadas!');
+            preencherFormConfigSite();
+            alert('✅ Todas as alterações do site, abas, ligas, logótipo e cores foram guardadas!');
         }
 
         function fetchComTimeout(url, options = {}, timeout = TIMEOUT_MS) {
@@ -709,10 +1066,10 @@
                     <td class="p-4 font-mono font-black text-emerald-700">${codigoAtual}</td>
                     <td class="p-4"><span class="px-2.5 py-1 rounded-full text-[10px] font-black uppercase ${estadoClass}">${item.estado_candidatura || 'Pendente'}</span></td>
                     <td class="p-4 text-center space-x-1 whitespace-nowrap">
-                        <button onclick="alterarEstado('${item.id}', 'Aceite', '${item.matricula}', '${nomeEscapado}', '${emailEscapado}', '${ligaEscapada}')" class="px-2.5 py-1 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 font-bold text-[10px]">Aceitar & Código</button>
-                        ${temCodigo ? `<button onclick="enviarCodigoPorEmail('${emailEscapado}', '${nomeEscapado}', '${item.matricula}', '${codigoAtual}', '${ligaEscapada}')" class="px-2.5 py-1 bg-academic-blue text-white rounded-lg hover:bg-blue-900 font-bold text-[10px]" title="Enviar código para o e-mail de inscrição"><i class="fa-solid fa-envelope mr-1"></i>E-mail</button>` : ''}
-                        <button onclick="alterarEstado('${item.id}', 'Em Espera', '${item.matricula}', '${nomeEscapado}', '${emailEscapado}', '${ligaEscapada}')" class="px-2.5 py-1 bg-amber-500 text-white rounded-lg hover:bg-amber-600 font-bold text-[10px]">Espera</button>
-                        <button onclick="eliminarInscricao('${item.id}')" class="px-2.5 py-1 bg-red-600 text-white rounded-lg hover:bg-red-700 font-bold text-[10px]">Eliminar</button>
+                        <button type="button" onclick="alterarEstado('${item.id}', 'Aceite', '${item.matricula}', '${nomeEscapado}', '${emailEscapado}', '${ligaEscapada}')" class="px-2.5 py-1 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 font-bold text-[10px]">Aceitar & Código</button>
+                        ${temCodigo ? `<button type="button" onclick="enviarCodigoPorEmail('${emailEscapado}', '${nomeEscapado}', '${item.matricula}', '${codigoAtual}', '${ligaEscapada}')" class="px-2.5 py-1 bg-academic-blue text-white rounded-lg hover:bg-blue-900 font-bold text-[10px]" title="Enviar código para o e-mail de inscrição"><i class="fa-solid fa-envelope mr-1"></i>E-mail</button>` : ''}
+                        <button type="button" onclick="alterarEstado('${item.id}', 'Em Espera', '${item.matricula}', '${nomeEscapado}', '${emailEscapado}', '${ligaEscapada}')" class="px-2.5 py-1 bg-amber-500 text-white rounded-lg hover:bg-amber-600 font-bold text-[10px]">Espera</button>
+                        <button type="button" onclick="eliminarInscricao('${item.id}')" class="px-2.5 py-1 bg-red-600 text-white rounded-lg hover:bg-red-700 font-bold text-[10px]">Eliminar</button>
                     </td>
                 `;
                 tbody.appendChild(tr);
@@ -739,10 +1096,10 @@
                             <div class="font-mono font-black text-emerald-700 mt-1">${c.codigo}</div>
                         </div>
                         <div class="flex flex-col gap-1.5">
-                            <button onclick="navigator.clipboard?.writeText('${c.codigo}'); alert('Código copiado: ${c.codigo}')" class="px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-[10px] font-bold text-academic-blue hover:bg-blue-50">
+                            <button type="button" onclick="navigator.clipboard?.writeText('${c.codigo}'); alert('Código copiado: ${c.codigo}')" class="px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-[10px] font-bold text-academic-blue hover:bg-blue-50">
                                 Copiar
                             </button>
-                            ${c.email ? `<button onclick="enviarCodigoPorEmail('${emailEsc}', '${nomeEsc}', '${c.matricula}', '${c.codigo}', '${ligaEsc}')" class="px-2.5 py-1 bg-academic-blue text-white rounded-lg text-[10px] font-bold hover:bg-blue-900">
+                            ${c.email ? `<button type="button" onclick="enviarCodigoPorEmail('${emailEsc}', '${nomeEsc}', '${c.matricula}', '${c.codigo}', '${ligaEsc}')" class="px-2.5 py-1 bg-academic-blue text-white rounded-lg text-[10px] font-bold hover:bg-blue-900">
                                 <i class="fa-solid fa-paper-plane mr-1"></i>E-mail
                             </button>` : ''}
                         </div>
@@ -937,6 +1294,16 @@ Isombaka`;
             document.getElementById('dir-curso-vice').value = d.vice || '';
             document.getElementById('dir-curso-sec').value = d.sec || '';
             document.getElementById('dir-curso-prec').value = d.prec || '';
+
+            document.getElementById('dir-curso-pres-foto').value = d.presFoto || 'img/logo-isombaka.jpeg';
+            document.getElementById('dir-curso-vice-foto').value = d.viceFoto || 'img/logo-isombaka.jpeg';
+            document.getElementById('dir-curso-sec-foto').value = d.secFoto || 'img/logo-isombaka.jpeg';
+            document.getElementById('dir-curso-prec-foto').value = d.precFoto || 'img/logo-isombaka.jpeg';
+
+            atualizarPreviewImagem('dir-curso-pres-foto', 'prev-curso-pres-img');
+            atualizarPreviewImagem('dir-curso-vice-foto', 'prev-curso-vice-img');
+            atualizarPreviewImagem('dir-curso-sec-foto', 'prev-curso-sec-img');
+            atualizarPreviewImagem('dir-curso-prec-foto', 'prev-curso-prec-img');
         }
 
         function salvarDirecaoCurso(e) {
@@ -944,12 +1311,16 @@ Isombaka`;
             const curso = document.getElementById('dir-curso-select').value;
             direcoesCursos[curso] = {
                 pres: document.getElementById('dir-curso-pres').value.trim(),
+                presFoto: document.getElementById('dir-curso-pres-foto').value.trim() || 'img/logo-isombaka.jpeg',
                 vice: document.getElementById('dir-curso-vice').value.trim(),
+                viceFoto: document.getElementById('dir-curso-vice-foto').value.trim() || 'img/logo-isombaka.jpeg',
                 sec: document.getElementById('dir-curso-sec').value.trim(),
-                prec: document.getElementById('dir-curso-prec').value.trim()
+                secFoto: document.getElementById('dir-curso-sec-foto').value.trim() || 'img/logo-isombaka.jpeg',
+                prec: document.getElementById('dir-curso-prec').value.trim(),
+                precFoto: document.getElementById('dir-curso-prec-foto').value.trim() || 'img/logo-isombaka.jpeg'
             };
             salvarEstadoLocal();
-            alert('✅ Direcção do curso guardada!');
+            alert('✅ Direcção do curso e fotos dos directores guardadas!');
         }
 
         function preencherDirecaoLiga() {
@@ -960,6 +1331,16 @@ Isombaka`;
             document.getElementById('dir-liga-vice').value = d.vice || '';
             document.getElementById('dir-liga-sec').value = d.sec || '';
             document.getElementById('dir-liga-prec').value = d.prec || '';
+
+            document.getElementById('dir-liga-pres-foto').value = d.presFoto || 'img/logo-isombaka.jpeg';
+            document.getElementById('dir-liga-vice-foto').value = d.viceFoto || 'img/logo-isombaka.jpeg';
+            document.getElementById('dir-liga-sec-foto').value = d.secFoto || 'img/logo-isombaka.jpeg';
+            document.getElementById('dir-liga-prec-foto').value = d.precFoto || 'img/logo-isombaka.jpeg';
+
+            atualizarPreviewImagem('dir-liga-pres-foto', 'prev-liga-pres-img');
+            atualizarPreviewImagem('dir-liga-vice-foto', 'prev-liga-vice-img');
+            atualizarPreviewImagem('dir-liga-sec-foto', 'prev-liga-sec-img');
+            atualizarPreviewImagem('dir-liga-prec-foto', 'prev-liga-prec-img');
         }
 
         function salvarDirecaoLiga(e) {
@@ -967,12 +1348,16 @@ Isombaka`;
             const liga = document.getElementById('dir-liga-select').value;
             direcoesLigas[liga] = {
                 pres: document.getElementById('dir-liga-pres').value.trim(),
+                presFoto: document.getElementById('dir-liga-pres-foto').value.trim() || 'img/logo-isombaka.jpeg',
                 vice: document.getElementById('dir-liga-vice').value.trim(),
+                viceFoto: document.getElementById('dir-liga-vice-foto').value.trim() || 'img/logo-isombaka.jpeg',
                 sec: document.getElementById('dir-liga-sec').value.trim(),
-                prec: document.getElementById('dir-liga-prec').value.trim()
+                secFoto: document.getElementById('dir-liga-sec-foto').value.trim() || 'img/logo-isombaka.jpeg',
+                prec: document.getElementById('dir-liga-prec').value.trim(),
+                precFoto: document.getElementById('dir-liga-prec-foto').value.trim() || 'img/logo-isombaka.jpeg'
             };
             salvarEstadoLocal();
-            alert('✅ Direcção da liga guardada!');
+            alert('✅ Direcção da liga e fotos dos directores guardadas!');
         }
 
         function adicionarNoticia(e) {
@@ -1075,7 +1460,7 @@ Isombaka`;
                 notList.innerHTML = noticiasAdmin.map((n, i) => `
                     <div class="p-2.5 bg-slate-50 rounded-xl border border-slate-200 flex justify-between items-center text-xs">
                         <div><strong>${n.titulo}</strong> <span class="text-[10px] text-slate-500">(${n.liga})</span></div>
-                        <button onclick="removerNoticia(${i})" class="text-[10px] font-bold text-red-600 hover:underline">Remover</button>
+                        <button type="button" onclick="removerNoticia(${i})" class="text-[10px] font-bold text-red-600 hover:underline">Remover</button>
                     </div>
                 `).join('');
             }
@@ -1085,7 +1470,7 @@ Isombaka`;
                 evList.innerHTML = eventosAdmin.map((ev, i) => `
                     <div class="p-2.5 bg-slate-50 rounded-xl border border-slate-200 flex justify-between items-center text-xs">
                         <div><strong>${ev.titulo}</strong> <span class="text-[10px] text-slate-500">(${ev.data})</span></div>
-                        <button onclick="removerEvento(${i})" class="text-[10px] font-bold text-red-600 hover:underline">Remover</button>
+                        <button type="button" onclick="removerEvento(${i})" class="text-[10px] font-bold text-red-600 hover:underline">Remover</button>
                     </div>
                 `).join('');
             }
@@ -1098,7 +1483,7 @@ Isombaka`;
                             <div class="font-bold text-navy-900">${d.titulo}</div>
                             <div class="text-[10px] text-slate-500">${d.cat} • ${d.formato}</div>
                         </div>
-                        <button onclick="removerDocumentoBiblioteca(${i})" class="px-2.5 py-1 bg-red-100 text-red-700 rounded-lg text-[10px] font-bold">Remover</button>
+                        <button type="button" onclick="removerDocumentoBiblioteca(${i})" class="px-2.5 py-1 bg-red-100 text-red-700 rounded-lg text-[10px] font-bold">Remover</button>
                     </div>
                 `).join('');
             }

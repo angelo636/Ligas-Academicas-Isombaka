@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Painel Administrativo - Ligas Académicas de Saúde do ISPOmbaka</title>
+    <title>Painel Administrativo - Ligas Académicas de Saúde da Isombaka</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons CDN -->
@@ -26,15 +26,15 @@
 <body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
 
     <!-- HEADER ADMIN -->
-    <header class="bg-navy-900 text-white shadow-md">
+    <header id="admin-header" class="bg-navy-900 text-white shadow-md transition-colors">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
             <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 rounded-xl bg-academic-blue text-white flex items-center justify-center font-black">
+                <div id="admin-logo-box" class="w-10 h-10 rounded-xl bg-academic-blue text-white flex items-center justify-center font-black overflow-hidden border border-white/15">
                     IS
                 </div>
                 <div>
                     <span class="block text-[9px] font-extrabold uppercase tracking-widest text-amber-500">Gestão Institucional</span>
-                    <h1 class="text-sm font-black tracking-wide">Painel Administrativo - ISPOmbaka</h1>
+                    <h1 id="admin-header-title" class="text-sm font-black tracking-wide">Painel Administrativo - Isombaka</h1>
                 </div>
             </div>
             <div id="admin-user-info" class="hidden flex items-center gap-4 text-xs font-bold">
@@ -86,6 +86,9 @@
                 </button>
                 <button onclick="switchTab('biblioteca')" id="tab-biblioteca" class="admin-tab px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
                     4. Biblioteca Digital
+                </button>
+                <button onclick="switchTab('aparencia')" id="tab-aparencia" class="admin-tab px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                    5. Aparência & Textos do Site
                 </button>
             </div>
 
@@ -228,18 +231,18 @@
                 </div>
             </div>
 
-            <!-- MÓDULO 4: INSERIR DOCUMENTOS NA BIBLIOTECA (COM JANELA DO COMPUTADOR / TELEFONE) -->
+            <!-- MÓDULO 4: INSERIR DOCUMENTOS NA BIBLIOTECA (COM JANELA DO COMPUTADOR) -->
             <div id="panel-biblioteca" class="admin-panel hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
                     <div>
                         <span class="text-[10px] font-black uppercase text-indigo-600">Acervo Científico</span>
-                        <h3 class="text-lg font-black text-navy-900">Inserir Documento</h3>
+                        <h3 class="text-lg font-black text-navy-900">Inserir Documento do Computador</h3>
                     </div>
                     <form onsubmit="adicionarDocumentoBiblioteca(event)" class="space-y-3">
                         <input type="file" id="doc-file-input" class="hidden" onchange="aoSelecionarFicheiroComputador(event)">
                         <div class="p-4 bg-indigo-50/60 border-2 border-dashed border-indigo-200 rounded-2xl text-center space-y-2">
                             <button type="button" onclick="document.getElementById('doc-file-input').click()" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-black inline-flex items-center gap-2 transition">
-                                <i class="fa-solid fa-folder-open"></i> Escolher Ficheiro
+                                <i class="fa-solid fa-folder-open"></i> Escolher Ficheiro do Computador
                             </button>
                             <p id="doc-file-nome" class="text-[11px] font-bold text-slate-600">Nenhum ficheiro selecionado ainda.</p>
                         </div>
@@ -251,7 +254,7 @@
                         </div>
                         <input type="text" id="doc-url" placeholder="URL opcional (preenchido automaticamente ao escolher ficheiro)" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs">
                         <textarea id="doc-desc" rows="3" required placeholder="Descrição do documento..." class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs"></textarea>
-                        <button type="submit" id="btn-salvar-doc" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-black rounded-xl text-xs transition">
+                        <button type="submit" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-black rounded-xl text-xs transition">
                             Inserir Documento na Biblioteca
                         </button>
                     </form>
@@ -263,48 +266,167 @@
                 </div>
             </div>
 
+            <!-- MÓDULO 5: APARÊNCIA, LOGÓTIPO, CORES E DIZERES DO SITE -->
+            <div id="panel-aparencia" class="admin-panel hidden space-y-6">
+                <form onsubmit="salvarConfigSite(event)" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- LOGÓTIPO E PALETA DE CORES -->
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                        <div>
+                            <span class="text-[10px] font-black uppercase text-academic-blue">Identidade Visual</span>
+                            <h3 class="text-lg font-black text-navy-900">Logótipo e Paleta de Cores</h3>
+                        </div>
+
+                        <input type="file" id="logo-file-input" accept="image/*" class="hidden" onchange="aoSelecionarLogoComputador(event)">
+                        <div class="p-4 bg-slate-50 border-2 border-dashed border-slate-200 rounded-2xl flex items-center gap-4">
+                            <div id="preview-logo-box" class="w-16 h-16 rounded-2xl bg-white border border-slate-200 flex items-center justify-center overflow-hidden shrink-0">
+                                <img id="preview-logo-img" src="img/logo-isombaka.jpeg" alt="Pré-visualização do logótipo" class="w-full h-full object-cover" onerror="this.style.display='none';">
+                            </div>
+                            <div class="space-y-2 flex-grow">
+                                <button type="button" onclick="document.getElementById('logo-file-input').click()" class="px-3.5 py-2 bg-academic-blue hover:bg-blue-900 text-white rounded-xl text-xs font-extrabold inline-flex items-center gap-2 transition">
+                                    <i class="fa-solid fa-image"></i> Alterar Logo do Computador
+                                </button>
+                                <input type="text" id="cfg-logo-url" placeholder="Ou caminho / URL do logo (ex: img/logo-isombaka.jpeg)" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4 pt-2">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Cor Principal</label>
+                                <div class="flex items-center gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200">
+                                    <input type="color" id="cfg-cor-primaria" value="#1E3A8A" onchange="aplicarCoresNoAdmin()" class="w-9 h-8 rounded cursor-pointer border-0 bg-transparent">
+                                    <span id="hex-cor-primaria" class="text-xs font-mono font-bold text-slate-700">#1E3A8A</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Cor Destaque / Ouro</label>
+                                <div class="flex items-center gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200">
+                                    <input type="color" id="cfg-cor-destaque" value="#D97706" onchange="aplicarCoresNoAdmin()" class="w-9 h-8 rounded cursor-pointer border-0 bg-transparent">
+                                    <span id="hex-cor-destaque" class="text-xs font-mono font-bold text-slate-700">#D97706</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Cor Secundária / Ações</label>
+                                <div class="flex items-center gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200">
+                                    <input type="color" id="cfg-cor-secundaria" value="#059669" onchange="aplicarCoresNoAdmin()" class="w-9 h-8 rounded cursor-pointer border-0 bg-transparent">
+                                    <span id="hex-cor-secundaria" class="text-xs font-mono font-bold text-slate-700">#059669</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Fundo Escuro (Topo/Rodapé)</label>
+                                <div class="flex items-center gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200">
+                                    <input type="color" id="cfg-cor-escura" value="#0F1A30" onchange="aplicarCoresNoAdmin()" class="w-9 h-8 rounded cursor-pointer border-0 bg-transparent">
+                                    <span id="hex-cor-escura" class="text-xs font-mono font-bold text-slate-700">#0F1A30</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-2 flex gap-2">
+                            <button type="button" onclick="reporCoresPadrao()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition">
+                                Repor Cores Padrão
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- DIZERES E INFORMAÇÕES GERAIS DO SITE -->
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                        <div>
+                            <span class="text-[10px] font-black uppercase text-emerald-600">Conteúdo Institucional</span>
+                            <h3 class="text-lg font-black text-navy-900">Dizeres e Informações do Site</h3>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Nome / Título do Portal</label>
+                                <input type="text" id="cfg-titulo-portal" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Selo / Subtítulo do Topo</label>
+                                <input type="text" id="cfg-subtitulo-hero" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Título Principal (Início)</label>
+                            <input type="text" id="cfg-titulo-hero" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold">
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Texto de Apresentação (Início)</label>
+                            <textarea id="cfg-texto-hero" rows="2" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs"></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Missão (Sobre)</label>
+                                <textarea id="cfg-missao" rows="2" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Visão (Sobre)</label>
+                                <textarea id="cfg-visao" rows="2" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">WhatsApp</label>
+                                <input type="text" id="cfg-whatsapp" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">E-mail</label>
+                                <input type="text" id="cfg-email" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Localização / Campus</label>
+                                <input type="text" id="cfg-local" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-black rounded-xl text-xs transition shadow-md">
+                            Guardar Todas as Alterações do Site
+                        </button>
+                    </div>
+                </form>
+            </div>
+
         </div>
 
     </main>
 
     <!-- FOOTER -->
-    <footer class="bg-navy-950 text-slate-400 py-6 border-t border-slate-800 text-xs text-center">
-        <p>&copy; 2026 Ligas Académicas de Saúde do ISPOmbaka. Painel de Controlo Administrativo.</p>
+    <footer id="admin-footer" class="bg-navy-950 text-slate-400 py-6 border-t border-slate-800 text-xs text-center transition-colors">
+        <p id="admin-footer-text">&copy; 2026 Ligas Académicas de Saúde da Isombaka. Painel de Controlo Administrativo.</p>
     </footer>
 
     <!-- SCRIPT DE GESTÃO E LIGAÇÃO À NUVEM -->
     <script>
         const API_URL = 'https://isombaka-api.onrender.com';
-        const TIMEOUT_MS = 10000;
-        const MAX_FILE_BYTES = 8 * 1024 * 1024; // 8 MB para não travar browsers mobile
-
+        const TIMEOUT_MS = 3500;
         let storedPassword = '';
         let inscricoesCache = [];
         let ficheiroSelecionadoDataUrl = '';
-        let nomeFicheiroOriginal = '';
-        let lendoFicheiro = false;
+        let logoSelecionadoDataUrl = '';
 
-        function lerJsonSeguro(chave, fallback) {
-            try {
-                const raw = localStorage.getItem(chave);
-                return raw ? JSON.parse(raw) : fallback;
-            } catch (_) {
-                return fallback;
-            }
-        }
+        const configSitePadrao = {
+            logo: 'img/logo-isombaka.jpeg',
+            corPrimaria: '#1E3A8A',
+            corDestaque: '#D97706',
+            corSecundaria: '#059669',
+            corEscura: '#0F1A30',
+            tituloPortal: 'Ligas Académicas de Saúde da Isombaka',
+            subtituloHero: 'Isombaka — Excelência Científica, Clínica & Humana',
+            tituloHero: 'Ligas Académicas de Saúde da Isombaka',
+            textoHero: 'Núcleos estudantis de alta performance académica, sob orientação docente especializada, concebidos para transformar o conhecimento teórico em prática clínica de excelência, investigação científica rigorosa e impacto social direto nas comunidades de Benguela.',
+            missao: 'Promover a formação integral, crítica e humanizada dos estudantes de ciências da saúde da Isombaka através da integração contínua entre ensino aprofundado, investigação científica aplicada, extensão comunitária e voluntariado.',
+            visao: 'Consolidar-se como a principal referência em formação complementar estudantil na área da saúde em Angola, destacando-se pela qualidade rigorosa das suas ligas académicas e pela relevância da sua produção científica.',
+            whatsapp: '+244 926 077 847',
+            email: 'angeloenoc40@gmail.com',
+            local: 'Campus Isombaka, Benguela, Angola'
+        };
 
-        function guardarLocalSeguro(chave, valor) {
-            try {
-                localStorage.setItem(chave, typeof valor === 'string' ? valor : JSON.stringify(valor));
-                return true;
-            } catch (err) {
-                console.warn('LocalStorage cheio ou indisponível para:', chave, err);
-                return false;
-            }
-        }
+        let configSite = Object.assign({}, configSitePadrao, JSON.parse(localStorage.getItem('isombaka_config_site') || '{}'));
 
-        let codigosEmitidos = lerJsonSeguro('isombaka_codigos_emitidos', []);
-        let direcoesCursos = lerJsonSeguro('isombaka_direcoes_cursos', null) || {
+        let codigosEmitidos = JSON.parse(localStorage.getItem('isombaka_codigos_emitidos') || '[]');
+        let direcoesCursos = JSON.parse(localStorage.getItem('isombaka_direcoes_cursos') || 'null') || {
             principais: { pres: 'Prof. Dr. Mário Santos', vice: 'Prof. Dra. Teresa Lima', sec: 'Secretariado Geral das Ligas', prec: 'Dr. Armando Kanjila' },
             'Enfermagem': { pres: 'Enf. Sofia Domingos', vice: 'Enf. Maria José', sec: 'Secretariado de Enfermagem', prec: 'Prof. Ana Paula' },
             'Fisioterapia': { pres: 'Dr. Manuel Silva', vice: 'Ana Costa', sec: 'Secretariado de Fisioterapia', prec: 'Prof. Dr. Mário Santos' },
@@ -312,7 +434,7 @@
             'Medicina Dentária': { pres: 'Dr. Samuel Kapele', vice: 'Rosa Mbala', sec: 'Secretariado de Medicina Dentária', prec: 'Prof. Dra. Cristina Matos' },
             'Análises Clínicas': { pres: 'Dr. Nelson Bunga', vice: 'Teresa Chimuco', sec: 'Secretariado de Análises Clínicas', prec: 'Prof. Dr. Roberto Silva' }
         };
-        let direcoesLigas = lerJsonSeguro('isombaka_direcoes_ligas', null) || {
+        let direcoesLigas = JSON.parse(localStorage.getItem('isombaka_direcoes_ligas') || 'null') || {
             laas: { pres: 'Dr. Manuel Silva', vice: 'Ana Costa', sec: 'Carlos Alberto', prec: 'Prof. Dr. Mário Santos' },
             lafc: { pres: 'Dra. Beatriz Sousa', vice: 'João Pedro', sec: 'Helena Matos', prec: 'Prof. Dra. Teresa Lima' },
             laep: { pres: 'Enf. Sofia Domingos', vice: 'Paula Vicente', sec: 'Rui Manuel', prec: 'Prof. Ana Paula' },
@@ -322,55 +444,27 @@
             lafem: { pres: 'Enf. Paulo Antunes', vice: 'Joana Cossa', sec: 'Emanuel Tati', prec: 'Prof. Dr. Armando Santos' },
             laemc: { pres: 'Dr. Samuel Kapele', vice: 'Rosa Mbala', sec: 'Braulio Junior', prec: 'Prof. Dra. Cristina Matos' }
         };
-        let noticiasAdmin = lerJsonSeguro('isombaka_noticias', []);
-        let eventosAdmin = lerJsonSeguro('isombaka_eventos', []);
-        let bibliotecaAdmin = lerJsonSeguro('isombaka_biblioteca_docs', []);
+        let noticiasAdmin = JSON.parse(localStorage.getItem('isombaka_noticias') || '[]');
+        let eventosAdmin = JSON.parse(localStorage.getItem('isombaka_eventos') || '[]');
+        let bibliotecaAdmin = JSON.parse(localStorage.getItem('isombaka_biblioteca_docs') || '[]');
 
-        async function sincronizarConteudosDaNuvem() {
-            try {
-                const resp = await fetchComTimeout(`${API_URL}/api/conteudos`, {}, 15000);
-                if (!resp.ok) return;
-                const data = await resp.json();
-                const d = data?.dados || data;
-                if (!d || typeof d !== 'object') return;
+        function salvarEstadoLocal() {
+            localStorage.setItem('isombaka_config_site', JSON.stringify(configSite));
+            localStorage.setItem('isombaka_codigos_emitidos', JSON.stringify(codigosEmitidos));
+            localStorage.setItem('isombaka_direcoes_cursos', JSON.stringify(direcoesCursos));
+            localStorage.setItem('isombaka_direcoes_ligas', JSON.stringify(direcoesLigas));
+            localStorage.setItem('isombaka_noticias', JSON.stringify(noticiasAdmin));
+            localStorage.setItem('isombaka_eventos', JSON.stringify(eventosAdmin));
+            localStorage.setItem('isombaka_biblioteca_docs', JSON.stringify(bibliotecaAdmin));
 
-                if (d.direcoesCursos) direcoesCursos = { ...direcoesCursos, ...d.direcoesCursos };
-                if (d.direcoesLigas) direcoesLigas = { ...direcoesLigas, ...d.direcoesLigas };
-                if (Array.isArray(d.noticias)) noticiasAdmin = d.noticias;
-                if (Array.isArray(d.eventos)) eventosAdmin = d.eventos;
-                if (Array.isArray(d.biblioteca)) bibliotecaAdmin = d.biblioteca;
-
-                guardarLocalSeguro('isombaka_direcoes_cursos', direcoesCursos);
-                guardarLocalSeguro('isombaka_direcoes_ligas', direcoesLigas);
-                guardarLocalSeguro('isombaka_noticias', noticiasAdmin);
-                guardarLocalSeguro('isombaka_eventos', eventosAdmin);
-                guardarLocalSeguro('isombaka_biblioteca_docs', bibliotecaAdmin);
-
-                preencherDirecaoCurso();
-                preencherDirecaoLiga();
-                renderizarConteudosEBiblioteca();
-            } catch (err) {
-                console.warn('Falha ao buscar conteúdos iniciais da API:', err);
-            }
-        }
-
-        async function salvarEstadoLocal(comAlertaRemoto = false) {
-            guardarLocalSeguro('isombaka_codigos_emitidos', codigosEmitidos);
-            guardarLocalSeguro('isombaka_direcoes_cursos', direcoesCursos);
-            guardarLocalSeguro('isombaka_direcoes_ligas', direcoesLigas);
-            guardarLocalSeguro('isombaka_noticias', noticiasAdmin);
-            guardarLocalSeguro('isombaka_eventos', eventosAdmin);
-            guardarLocalSeguro('isombaka_biblioteca_docs', bibliotecaAdmin);
-
-            if (!storedPassword) return { ok: false, motivo: 'sem_senha' };
-
-            try {
-                const resp = await fetchComTimeout(`${API_URL}/api/admin/conteudos`, {
+            if (storedPassword) {
+                fetchComTimeout(`${API_URL}/api/admin/conteudos`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
                         password: storedPassword,
                         dados: {
+                            configSite,
                             direcoesCursos,
                             direcoesLigas,
                             noticias: noticiasAdmin,
@@ -378,23 +472,98 @@
                             biblioteca: bibliotecaAdmin
                         }
                     })
-                }, 25000);
-
-                const resJson = await resp.json().catch(() => ({}));
-                if (resp.ok && resJson.sucesso !== false) {
-                    return { ok: true };
-                }
-                if (comAlertaRemoto) {
-                    alert('⚠️ Guardado no dispositivo, mas o servidor recusou ou devolveu aviso: ' + (resJson.mensagem || resp.status));
-                }
-                return { ok: false, motivo: resJson.mensagem || resp.status };
-            } catch (err) {
-                console.warn('Sync conteúdos pendente:', err);
-                if (comAlertaRemoto) {
-                    alert('⚠️ Guardado no dispositivo. A sincronização com a nuvem demorou ou está pendente — tente novamente em instantes.');
-                }
-                return { ok: false, motivo: err.message };
+                }, 6000).catch(err => console.warn('Sync conteúdos pendente:', err));
             }
+        }
+
+        function preencherFormConfigSite() {
+            document.getElementById('cfg-logo-url').value = configSite.logo || '';
+            document.getElementById('cfg-cor-primaria').value = configSite.corPrimaria || '#1E3A8A';
+            document.getElementById('cfg-cor-destaque').value = configSite.corDestaque || '#D97706';
+            document.getElementById('cfg-cor-secundaria').value = configSite.corSecundaria || '#059669';
+            document.getElementById('cfg-cor-escura').value = configSite.corEscura || '#0F1A30';
+            document.getElementById('cfg-titulo-portal').value = configSite.tituloPortal || '';
+            document.getElementById('cfg-subtitulo-hero').value = configSite.subtituloHero || '';
+            document.getElementById('cfg-titulo-hero').value = configSite.tituloHero || '';
+            document.getElementById('cfg-texto-hero').value = configSite.textoHero || '';
+            document.getElementById('cfg-missao').value = configSite.missao || '';
+            document.getElementById('cfg-visao').value = configSite.visao || '';
+            document.getElementById('cfg-whatsapp').value = configSite.whatsapp || '';
+            document.getElementById('cfg-email').value = configSite.email || '';
+            document.getElementById('cfg-local').value = configSite.local || '';
+
+            const img = document.getElementById('preview-logo-img');
+            if (img && configSite.logo) {
+                img.src = configSite.logo;
+                img.style.display = 'block';
+            }
+            aplicarCoresNoAdmin();
+        }
+
+        function aplicarCoresNoAdmin() {
+            const p = document.getElementById('cfg-cor-primaria')?.value || '#1E3A8A';
+            const d = document.getElementById('cfg-cor-destaque')?.value || '#D97706';
+            const s = document.getElementById('cfg-cor-secundaria')?.value || '#059669';
+            const e = document.getElementById('cfg-cor-escura')?.value || '#0F1A30';
+
+            if (document.getElementById('hex-cor-primaria')) document.getElementById('hex-cor-primaria').innerText = p.toUpperCase();
+            if (document.getElementById('hex-cor-destaque')) document.getElementById('hex-cor-destaque').innerText = d.toUpperCase();
+            if (document.getElementById('hex-cor-secundaria')) document.getElementById('hex-cor-secundaria').innerText = s.toUpperCase();
+            if (document.getElementById('hex-cor-escura')) document.getElementById('hex-cor-escura').innerText = e.toUpperCase();
+
+            const header = document.getElementById('admin-header');
+            const footer = document.getElementById('admin-footer');
+            if (header) header.style.backgroundColor = e;
+            if (footer) footer.style.backgroundColor = e;
+        }
+
+        function reporCoresPadrao() {
+            document.getElementById('cfg-cor-primaria').value = configSitePadrao.corPrimaria;
+            document.getElementById('cfg-cor-destaque').value = configSitePadrao.corDestaque;
+            document.getElementById('cfg-cor-secundaria').value = configSitePadrao.corSecundaria;
+            document.getElementById('cfg-cor-escura').value = configSitePadrao.corEscura;
+            aplicarCoresNoAdmin();
+        }
+
+        function aoSelecionarLogoComputador(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                logoSelecionadoDataUrl = reader.result;
+                document.getElementById('cfg-logo-url').value = file.name;
+                const img = document.getElementById('preview-logo-img');
+                if (img) {
+                    img.src = logoSelecionadoDataUrl;
+                    img.style.display = 'block';
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function salvarConfigSite(e) {
+            e.preventDefault();
+            const logoUrlInput = document.getElementById('cfg-logo-url').value.trim();
+            configSite = {
+                logo: logoSelecionadoDataUrl || logoUrlInput || configSite.logo || configSitePadrao.logo,
+                corPrimaria: document.getElementById('cfg-cor-primaria').value,
+                corDestaque: document.getElementById('cfg-cor-destaque').value,
+                corSecundaria: document.getElementById('cfg-cor-secundaria').value,
+                corEscura: document.getElementById('cfg-cor-escura').value,
+                tituloPortal: document.getElementById('cfg-titulo-portal').value.trim() || configSitePadrao.tituloPortal,
+                subtituloHero: document.getElementById('cfg-subtitulo-hero').value.trim() || configSitePadrao.subtituloHero,
+                tituloHero: document.getElementById('cfg-titulo-hero').value.trim() || configSitePadrao.tituloHero,
+                textoHero: document.getElementById('cfg-texto-hero').value.trim() || configSitePadrao.textoHero,
+                missao: document.getElementById('cfg-missao').value.trim() || configSitePadrao.missao,
+                visao: document.getElementById('cfg-visao').value.trim() || configSitePadrao.visao,
+                whatsapp: document.getElementById('cfg-whatsapp').value.trim() || configSitePadrao.whatsapp,
+                email: document.getElementById('cfg-email').value.trim() || configSitePadrao.email,
+                local: document.getElementById('cfg-local').value.trim() || configSitePadrao.local
+            };
+            logoSelecionadoDataUrl = '';
+            salvarEstadoLocal();
+            aplicarCoresNoAdmin();
+            alert('✅ Alterações de logótipo, cores e dizeres do site guardadas!');
         }
 
         function fetchComTimeout(url, options = {}, timeout = TIMEOUT_MS) {
@@ -406,16 +575,16 @@
 
         function abrirDashboardImediato(pwd, dadosIniciais = null) {
             storedPassword = pwd;
-            guardarLocalSeguro('isombaka_admin_pwd_cache', pwd);
+            localStorage.setItem('isombaka_admin_pwd_cache', pwd);
             document.getElementById('auth-section').classList.add('hidden');
             document.getElementById('dashboard-section').classList.remove('hidden');
             document.getElementById('admin-user-info').classList.remove('hidden');
 
             if (Array.isArray(dadosIniciais)) {
                 inscricoesCache = dadosIniciais;
-                guardarLocalSeguro('isombaka_inscricoes_cache', dadosIniciais);
+                localStorage.setItem('isombaka_inscricoes_cache', JSON.stringify(dadosIniciais));
             } else {
-                inscricoesCache = lerJsonSeguro('isombaka_inscricoes_cache', []);
+                inscricoesCache = JSON.parse(localStorage.getItem('isombaka_inscricoes_cache') || '[]');
             }
 
             renderizarTabela(inscricoesCache);
@@ -423,7 +592,7 @@
             preencherDirecaoCurso();
             preencherDirecaoLiga();
             renderizarConteudosEBiblioteca();
-            sincronizarConteudosDaNuvem();
+            preencherFormConfigSite();
         }
 
         function gerarCodigoPorMatricula(matricula) {
@@ -452,7 +621,7 @@
             const pwd = document.getElementById('input-password').value.trim();
             const errorMsg = document.getElementById('auth-error');
             const btnLogin = document.getElementById('btn-login');
-
+            
             errorMsg.classList.add('hidden');
             btnLogin.disabled = true;
             btnLogin.innerText = 'A entrar...';
@@ -488,13 +657,13 @@
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ password: storedPassword })
-                }, 12000);
+                }, 8000);
 
                 if (response.ok) {
                     const data = await response.json();
                     if (data.sucesso) {
                         inscricoesCache = data.dados || [];
-                        guardarLocalSeguro('isombaka_inscricoes_cache', inscricoesCache);
+                        localStorage.setItem('isombaka_inscricoes_cache', JSON.stringify(inscricoesCache));
                         renderizarTabela(inscricoesCache);
                         renderizarCodigosEmitidos();
                     }
@@ -522,7 +691,7 @@
             inscricoes.forEach(item => {
                 const tr = document.createElement('tr');
                 tr.className = 'hover:bg-slate-50 transition';
-
+                
                 const estadoClass = item.estado_candidatura === 'Aceite' ? 'bg-emerald-100 text-emerald-800' :
                                     item.estado_candidatura === 'Em Espera' ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-blue-800';
 
@@ -636,11 +805,11 @@ ${corpo}`;
                 return;
             }
 
-            const assunto = `Código de Membro Oficial - Ligas Académicas de Saúde do ISPOmbaka`;
+            const assunto = `Código de Membro Oficial - Ligas Académicas de Saúde da Isombaka`;
             const corpo =
 `Olá ${nome || 'Estudante'},
 
-Parabéns! A sua candidatura às Ligas Académicas de Saúde do ISPOmbaka${liga ? ` (${liga})` : ''} foi aceite.
+Parabéns! A sua candidatura às Ligas Académicas de Saúde da Isombaka${liga ? ` (${liga})` : ''} foi aceite.
 
 Abaixo encontra os seus dados oficiais de acesso e identificação como membro:
 - Nº de Matrícula: ${matricula}
@@ -650,7 +819,7 @@ Guarde este código para futuras validações e atividades académicas.
 
 Com os melhores cumprimentos,
 Coordenação Geral das Ligas Académicas de Saúde
-ISPOmbaka`;
+Isombaka`;
 
             try {
                 const resp = await fetchComTimeout(`${API_URL}/api/admin/enviar-codigo`, {
@@ -666,7 +835,7 @@ ISPOmbaka`;
                         assunto,
                         mensagem: corpo
                     })
-                }, 6000);
+                }, 4000);
 
                 if (resp.ok) {
                     const resData = await resp.json();
@@ -697,11 +866,12 @@ ISPOmbaka`;
                         codigo: codigoGerado,
                         data: new Date().toLocaleDateString('pt-PT')
                     });
+                    salvarEstadoLocal();
                 } else if (email && !existente.email) {
                     existente.email = email;
                     existente.liga = liga;
+                    salvarEstadoLocal();
                 }
-                guardarLocalSeguro('isombaka_codigos_emitidos', codigosEmitidos);
             }
 
             inscricoesCache = inscricoesCache.map(item =>
@@ -709,7 +879,7 @@ ISPOmbaka`;
                     ? { ...item, estado_candidatura: novoEstado, ...(codigoGerado ? { codigo_membro: codigoGerado } : {}) }
                     : item
             );
-            guardarLocalSeguro('isombaka_inscricoes_cache', inscricoesCache);
+            localStorage.setItem('isombaka_inscricoes_cache', JSON.stringify(inscricoesCache));
             renderizarTabela(inscricoesCache);
             renderizarCodigosEmitidos();
 
@@ -732,7 +902,7 @@ ISPOmbaka`;
                     method: 'PATCH',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(bodyPayload)
-                }, 8000);
+                }, 6000);
             } catch (err) {
                 console.warn('Atualização local aplicada; sync remoto pendente:', err);
             }
@@ -743,8 +913,8 @@ ISPOmbaka`;
 
             inscricoesCache = inscricoesCache.filter(item => String(item.id) !== String(id));
             codigosEmitidos = codigosEmitidos.filter(c => String(c.inscricao_id) !== String(id));
-            guardarLocalSeguro('isombaka_inscricoes_cache', inscricoesCache);
-            guardarLocalSeguro('isombaka_codigos_emitidos', codigosEmitidos);
+            localStorage.setItem('isombaka_inscricoes_cache', JSON.stringify(inscricoesCache));
+            salvarEstadoLocal();
             renderizarTabela(inscricoesCache);
             renderizarCodigosEmitidos();
 
@@ -753,7 +923,7 @@ ISPOmbaka`;
                     method: 'DELETE',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ password: storedPassword })
-                }, 8000);
+                }, 6000);
             } catch (err) {
                 console.warn('Remoção local aplicada; sync remoto pendente:', err);
             }
@@ -769,7 +939,7 @@ ISPOmbaka`;
             document.getElementById('dir-curso-prec').value = d.prec || '';
         }
 
-        async function salvarDirecaoCurso(e) {
+        function salvarDirecaoCurso(e) {
             e.preventDefault();
             const curso = document.getElementById('dir-curso-select').value;
             direcoesCursos[curso] = {
@@ -778,8 +948,8 @@ ISPOmbaka`;
                 sec: document.getElementById('dir-curso-sec').value.trim(),
                 prec: document.getElementById('dir-curso-prec').value.trim()
             };
-            const res = await salvarEstadoLocal(true);
-            alert(res.ok ? '✅ Direcção do curso guardada na nuvem!' : '✅ Direcção do curso guardada localmente.');
+            salvarEstadoLocal();
+            alert('✅ Direcção do curso guardada!');
         }
 
         function preencherDirecaoLiga() {
@@ -792,7 +962,7 @@ ISPOmbaka`;
             document.getElementById('dir-liga-prec').value = d.prec || '';
         }
 
-        async function salvarDirecaoLiga(e) {
+        function salvarDirecaoLiga(e) {
             e.preventDefault();
             const liga = document.getElementById('dir-liga-select').value;
             direcoesLigas[liga] = {
@@ -801,11 +971,11 @@ ISPOmbaka`;
                 sec: document.getElementById('dir-liga-sec').value.trim(),
                 prec: document.getElementById('dir-liga-prec').value.trim()
             };
-            const res = await salvarEstadoLocal(true);
-            alert(res.ok ? '✅ Direcção da liga guardada na nuvem!' : '✅ Direcção da liga guardada localmente.');
+            salvarEstadoLocal();
+            alert('✅ Direcção da liga guardada!');
         }
 
-        async function adicionarNoticia(e) {
+        function adicionarNoticia(e) {
             e.preventDefault();
             noticiasAdmin.unshift({
                 id: 'not-' + Date.now(),
@@ -814,19 +984,19 @@ ISPOmbaka`;
                 data: document.getElementById('not-data').value.trim(),
                 desc: document.getElementById('not-desc').value.trim()
             });
+            salvarEstadoLocal();
             renderizarConteudosEBiblioteca();
             e.target.reset();
-            const res = await salvarEstadoLocal(true);
-            alert(res.ok ? '✅ Notícia publicada na nuvem!' : '✅ Notícia adicionada localmente.');
+            alert('✅ Notícia adicionada!');
         }
 
-        async function removerNoticia(idx) {
+        function removerNoticia(idx) {
             noticiasAdmin.splice(idx, 1);
+            salvarEstadoLocal();
             renderizarConteudosEBiblioteca();
-            await salvarEstadoLocal(true);
         }
 
-        async function adicionarEvento(e) {
+        function adicionarEvento(e) {
             e.preventDefault();
             eventosAdmin.unshift({
                 id: 'ev-' + Date.now(),
@@ -835,36 +1005,23 @@ ISPOmbaka`;
                 estado: document.getElementById('ev-estado').value,
                 desc: document.getElementById('ev-desc').value.trim()
             });
+            salvarEstadoLocal();
             renderizarConteudosEBiblioteca();
             e.target.reset();
-            const res = await salvarEstadoLocal(true);
-            alert(res.ok ? '✅ Evento guardado na nuvem!' : '✅ Evento adicionado localmente.');
+            alert('✅ Evento adicionado!');
         }
 
-        async function removerEvento(idx) {
+        function removerEvento(idx) {
             eventosAdmin.splice(idx, 1);
+            salvarEstadoLocal();
             renderizarConteudosEBiblioteca();
-            await salvarEstadoLocal(true);
         }
 
         function aoSelecionarFicheiroComputador(event) {
             const file = event.target.files?.[0];
             if (!file) return;
 
-            const statusEl = document.getElementById('doc-file-nome');
-
-            if (file.size > MAX_FILE_BYTES) {
-                statusEl.innerText = '⚠️ Ficheiro muito grande para o telemóvel (máx. 8 MB).';
-                event.target.value = '';
-                ficheiroSelecionadoDataUrl = '';
-                nomeFicheiroOriginal = '';
-                alert('⚠️ Para não travar no telemóvel, escolha um ficheiro de até 8 MB.');
-                return;
-            }
-
-            nomeFicheiroOriginal = file.name;
-            lendoFicheiro = true;
-            statusEl.innerText = `A ler ficheiro: ${file.name}...`;
+            document.getElementById('doc-file-nome').innerText = `Ficheiro: ${file.name}`;
 
             const partes = file.name.split('.');
             if (partes.length > 1) {
@@ -877,64 +1034,39 @@ ISPOmbaka`;
             const reader = new FileReader();
             reader.onload = () => {
                 ficheiroSelecionadoDataUrl = reader.result;
-                lendoFicheiro = false;
                 document.getElementById('doc-url').value = file.name;
-                statusEl.innerText = `Ficheiro pronto: ${file.name}`;
-            };
-            reader.onerror = () => {
-                lendoFicheiro = false;
-                ficheiroSelecionadoDataUrl = '';
-                statusEl.innerText = '❌ Erro ao ler o ficheiro neste dispositivo.';
             };
             reader.readAsDataURL(file);
         }
 
-        async function adicionarDocumentoBiblioteca(e) {
+        function adicionarDocumentoBiblioteca(e) {
             e.preventDefault();
-
-            if (lendoFicheiro) {
-                alert('⏳ Aguarde a leitura do ficheiro terminar antes de inserir.');
-                return;
-            }
-
-            const btn = document.getElementById('btn-salvar-doc');
             const urlInput = document.getElementById('doc-url').value.trim();
             const urlFinal = ficheiroSelecionadoDataUrl || urlInput || '#';
 
-            btn.disabled = true;
-            btn.innerText = 'A guardar na biblioteca...';
+            bibliotecaAdmin.unshift({
+                id: 'doc-' + Date.now(),
+                titulo: document.getElementById('doc-titulo').value.trim(),
+                cat: document.getElementById('doc-cat').value.trim(),
+                formato: (document.getElementById('doc-formato').value.trim() || 'PDF').toUpperCase(),
+                url: urlFinal,
+                nomeFicheiro: urlInput || 'documento',
+                desc: document.getElementById('doc-desc').value.trim()
+            });
+            salvarEstadoLocal();
+            renderizarConteudosEBiblioteca();
 
-            try {
-                bibliotecaAdmin.unshift({
-                    id: 'doc-' + Date.now(),
-                    titulo: document.getElementById('doc-titulo').value.trim(),
-                    cat: document.getElementById('doc-cat').value.trim(),
-                    formato: (document.getElementById('doc-formato').value.trim() || 'PDF').toUpperCase(),
-                    url: urlFinal,
-                    nomeFicheiro: nomeFicheiroOriginal || urlInput || 'documento',
-                    desc: document.getElementById('doc-desc').value.trim()
-                });
-
-                renderizarConteudosEBiblioteca();
-
-                ficheiroSelecionadoDataUrl = '';
-                nomeFicheiroOriginal = '';
-                document.getElementById('doc-file-input').value = '';
-                document.getElementById('doc-file-nome').innerText = 'Nenhum ficheiro selecionado ainda.';
-                e.target.reset();
-
-                const res = await salvarEstadoLocal(true);
-                alert(res.ok ? '✅ Documento inserido e sincronizado na nuvem!' : '✅ Documento adicionado localmente.');
-            } finally {
-                btn.disabled = false;
-                btn.innerText = 'Inserir Documento na Biblioteca';
-            }
+            ficheiroSelecionadoDataUrl = '';
+            document.getElementById('doc-file-input').value = '';
+            document.getElementById('doc-file-nome').innerText = 'Nenhum ficheiro selecionado ainda.';
+            e.target.reset();
+            alert('✅ Documento inserido na Biblioteca Digital!');
         }
 
-        async function removerDocumentoBiblioteca(idx) {
+        function removerDocumentoBiblioteca(idx) {
             bibliotecaAdmin.splice(idx, 1);
+            salvarEstadoLocal();
             renderizarConteudosEBiblioteca();
-            await salvarEstadoLocal(true);
         }
 
         function renderizarConteudosEBiblioteca() {
@@ -974,13 +1106,14 @@ ISPOmbaka`;
 
         function logoutAdmin() {
             storedPassword = '';
-            guardarLocalSeguro('isombaka_admin_pwd_cache', '');
-            try { localStorage.removeItem('isombaka_admin_pwd_cache'); } catch (_) {}
+            localStorage.removeItem('isombaka_admin_pwd_cache');
             document.getElementById('dashboard-section').classList.add('hidden');
             document.getElementById('admin-user-info').classList.add('hidden');
             document.getElementById('auth-section').classList.remove('hidden');
             document.getElementById('input-password').value = '';
         }
+
+        aplicarCoresNoAdmin();
     </script>
 </body>
 </html>
